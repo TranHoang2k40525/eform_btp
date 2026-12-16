@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phân tích Toàn tập Chức năng AI — Module AI Import (eForm BTP)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='bold' fill='%23fff'%3EAI%3C/text%3E%3C/svg%3E"/>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-code: #0f172a;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-soft: #64748b;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-ink: #1e40af;
+  --teal: #0f766e;
+  --teal-soft: #ccfbf1;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --rose: #be123c;
+  --rose-soft: #ffe4e6;
+  --violet: #6d28d9;
+  --violet-soft: #ede9fe;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-w: 290px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+}
+
+body.theme-dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --surface-code: #020617;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --ink: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --ink-soft: #94a3b8;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-ink: #93c5fd;
+  --teal: #2dd4bf;
+  --teal-soft: rgba(20, 184, 166, 0.16);
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --rose: #fb7185;
+  --rose-soft: rgba(244, 63, 94, 0.16);
+  --violet: #a78bfa;
+  --violet-soft: rgba(139, 92, 246, 0.16);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 26px -4px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+.layout-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform 0.22s ease;
+}
+
+.sidebar-brand {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-brand .badge-top {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.sidebar-brand p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.sidebar-search {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-search input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  outline: none;
+}
+.sidebar-search input:focus { border-color: var(--accent); }
+
+.toc-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 24px;
+}
+.toc-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+.toc-nav a:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.toc-nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  min-width: 22px;
+}
+
+.sidebar-foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Mobile top bar */
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover { filter: brightness(1.08); color: #ffffff; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+/* Main Content */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px 80px;
+  max-width: calc(100% - var(--sidebar-w));
+}
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.chapter, .card, .grid-2 > div, .grid-3 > div {
+  min-width: 0;
+  max-width: 100%;
+}
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+pre code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 34px 36px 32px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 0 0 22px;
+  max-width: 820px;
+  color: #dbeafe;
+  font-size: 15.5px;
+}
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+.kpi-card {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.kpi-lbl {
+  font-size: 12px;
+  color: #bfdbfe;
+  margin-top: 3px;
+}
+
+/* Sections & Cards */
+.chapter {
+  margin-bottom: 34px;
+  scroll-margin-top: 20px;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.chapter-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.chapter-header h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h4 {
+  margin: 14px 0 8px;
+  font-size: 15px;
+  color: var(--accent-ink);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Callouts */
+.callout {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 13px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 14px 0;
+  font-size: 14.5px;
+}
+.callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout strong.title { display: block; margin-bottom: 4px; font-size: 14px; }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin: 12px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+th, td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 12.8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface-2); }
+
+/* Badges & Code */
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+.pill-blue { background: var(--accent-soft); color: var(--accent-ink); }
+.pill-teal { background: var(--teal-soft); color: var(--teal); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); }
+.pill-rose { background: var(--rose-soft); color: var(--rose); }
+.pill-violet { background: var(--violet-soft); color: var(--violet); }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.code-box {
+  position: relative;
+  background: var(--surface-code);
+  color: #e2e8f0;
+  border-radius: var(--radius-sm);
+  margin: 12px 0;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #94a3b8;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.2); }
+.code-box pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.tab-btn {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Interactive Diagram Containers */
+.diagram-stage {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  overflow-x: auto;
+}
+.diagram-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.inspector-panel {
+  margin-top: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: 13.8px;
+}
+
+/* SVG interactive states */
+svg.interactive-svg { display: block; width: 100%; height: auto; }
+.svg-node { cursor: pointer; transition: transform 0.15s ease, opacity 0.2s; }
+.svg-node rect, .svg-node circle { transition: stroke-width 0.15s, filter 0.15s, fill 0.2s; }
+.svg-node:hover rect { filter: brightness(0.97); stroke-width: 2.4; }
+.svg-node.is-active rect {
+  stroke: #f59e0b !important;
+  stroke-width: 3 !important;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45));
+}
+.svg-node.is-dim { opacity: 0.42; }
+.svg-edge.is-active {
+  stroke: #f59e0b !important;
+  stroke-width: 3 !important;
+  stroke-dasharray: 6 4;
+  animation: dashFlow 0.7s linear infinite;
+}
+@keyframes dashFlow { to { stroke-dashoffset: -20; } }
+
+/* Math / Formula block */
+.formula-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+/* Channel Grid & Simulator */
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.field-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.field-group input[type="text"],
+.field-group input[type="number"],
+.field-group select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.check-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr));
+  gap: 6px;
+}
+.ch-cell {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  background: var(--surface);
+}
+.ch-cell.on {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+.ch-cell .ch-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.ch-cell .ch-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  float: right;
+}
+
+.bar-32 {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  gap: 3px;
+  align-items: center;
+  height: 92px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.bar-32-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  position: relative;
+}
+.bar-32-pos { width: 100%; background: #0f766e; border-radius: 2px 2px 0 0; }
+.bar-32-neg { width: 100%; background: #be123c; border-radius: 0 0 2px 2px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .main-content { padding: 20px 20px 64px; }
+}
+@media (max-width: 820px) {
+  .mobile-topbar { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-md); }
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+    padding: 16px 14px 64px;
+  }
+  .hero { padding: 22px 18px; }
+}
+</style>
+</head>
+<body>
+  <header class="mobile-topbar">
+    <button type="button" class="btn btn-sm" id="mobile-menu-btn">Mục lục AI</button>
+    <strong style="font-size:14px">Module AI Import — Technical Deep Dive</strong>
+    <button type="button" class="btn btn-sm" data-action="toggle-theme">Chế độ Tối</button>
+  </header>
+
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="badge-top">AI Engineering Dossier</span>
+        <h2>Phân tích Toàn tập AI Import</h2>
+        <p>eform_excel_table_extractor_v2 · Schema 2.0</p>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="toc-search" placeholder="Lọc chương / khái niệm..."/>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#ch-1"><span class="toc-num">01</span><span>Tổng quan &amp; Triết lý AI</span></a>
+<a href="#ch-2"><span class="toc-num">02</span><span>Kiến trúc &amp; Sơ đồ Tương tác</span></a>
+<a href="#ch-3"><span class="toc-num">03</span><span>Dữ liệu, Anti-Leakage &amp; Biến thể</span></a>
+<a href="#ch-4"><span class="toc-num">04</span><span>Mã hóa Tensor 60 Kênh &amp; Blake2b</span></a>
+<a href="#ch-5"><span class="toc-num">05</span><span>Mạng EFormAxialTableNet</span></a>
+<a href="#ch-6"><span class="toc-num">06</span><span>Hàm Mất mát &amp; Huấn luyện 16 Epoch</span></a>
+<a href="#ch-7"><span class="toc-num">07</span><span>Hậu xử lý &amp; 4 Guardrail Cột</span></a>
+<a href="#ch-8"><span class="toc-num">08</span><span>TorchScript &amp; FastAPI Runtime</span></a>
+<a href="#ch-9"><span class="toc-num">09</span><span>Kiểm thử &amp; 13 Stress Tests</span></a>
+<a href="#ch-10"><span class="toc-num">10</span><span>Đánh giá Rủi ro &amp; Lộ trình</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <span style="font-size:12px;color:var(--ink-soft)">Offline Self-Contained</span>
+        <button type="button" class="btn btn-sm" data-action="toggle-theme">Chế độ Tối</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="hero-kicker">Module AI Import · Deep Technical Analysis · Offline Interactive Spec</div>
+            <h1>Phân tích Toàn tập Chức năng AI Trong Dự án eForm BTP</h1>
+            <p class="hero-sub">
+              Tài liệu mổ xẻ toàn bộ vòng đời trí tuệ nhân tạo tại <code>D:\HoangTV\eform_btp1\eform_btp\Module\AI Import</code>:
+              từ chiến lược dữ liệu 2.429 trang tính chống rò rỉ theo họ bố cục, mã hóa lưới Excel thành tensor 60 kênh bất biến tịnh tiến,
+              kiến trúc <strong>EFormAxialTableNet</strong> tối ưu độ phức tạp <code>O(H·W)</code>, hậu xử lý đa trang và 4 tầng guardrail an toàn số liệu,
+              đến đóng gói TorchScript phục vụ qua FastAPI.
+            </p>
+            <div class="hero-kpis">
+              <div class="kpi-card">
+                <div class="kpi-val">839,420</div>
+                <div class="kpi-lbl">Tham số (TorchScript 3,480,070 bytes)</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">60 Kênh</div>
+                <div class="kpi-lbl">28 cấu trúc + 32 BLAKE2b text hash</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">2,429 Sheets</div>
+                <div class="kpi-lbl">929 gốc + 1,500 biến thể thật</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">98.50% OOD</div>
+                <div class="kpi-lbl">Exact Region (131/133), Box IoU 99.10%</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">100.0% ID</div>
+                <div class="kpi-lbl">Test-ID (250 sheets) &amp; Val (152)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 1 -->
+        <section class="chapter" id="ch-1">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 01</span>
+            <h2>Tổng quan Bài toán, Triết lý Thiết kế &amp; Ranh giới Module</h2>
+          </div>
+
+          <div class="card">
+            <h3>1.1. Bản chất bài toán và lý do phải thay thế Heuristic truyền thống</h3>
+            <p>
+              Trong hệ thống báo cáo thống kê ngành Tư pháp (eForm BTP), người dùng tải lên các tệp Excel (<code>.xlsx</code>, <code>.xlsm</code>)
+              với cấu trúc rất đa dạng: tiêu đề gộp nhiều tầng, cột ghi chú chèn thêm, biểu mẫu bị bỏ đường viền (borderless), mất dòng mã cột <code>(1), (2)...</code>,
+              số liệu lưu dưới dạng chuỗi text, bảng bị ngắt trang lặp lại tiêu đề, hoặc nghiêm trọng hơn là người nhập <strong>đảo nhầm nội dung cột tên chỉ tiêu sang cột số liệu</strong>
+              (ví dụ tình huống File B của biểu 11b). Cách tiếp cận đọc tọa độ cứng trước đây chỉ cần dịch dòng tiêu đề hoặc chèn thêm cột là sai lệch hàng loạt.
+            </p>
+            <div class="callout teal">
+              <strong class="title">Ranh giới chính xác giữa AI nhận diện cấu trúc và Ánh xạ nghiệp vụ</strong>
+              Hệ thống AI tại <code>Module/AI Import</code> không tự "bịa" hoặc tự suy diễn ánh xạ ngữ nghĩa tự do (như hướng <code>BGE-M3</code> dự kiến cho giai đoạn sau).
+              Thay vào đó, mạng nơ-ron đảm nhiệm trọn vẹn việc <strong>hiểu cấu trúc không gian của trang tính</strong>: khoanh vùng chính xác vùng bảng, phân tách phần tiêu đề chữ,
+              dòng mã cột, vùng giá trị, tách bảng xếp chồng, phân vai trò từng cột (<code>code_col, label_col, data_col, note_col</code>), phân loại 9 cấp độ hàng
+              (<code>grand_total</code> đến <code>detail</code>) và cảnh báo lệch cột (<code>col_mismatch</code>). Việc ánh xạ vào chỉ tiêu DB do mã cột chuẩn và tên chỉ tiêu trên eForm quyết định an toàn.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>1.2. Kiến trúc tách lớp Train vs Runtime (Zero Training Leakage)</h3>
+            <p>
+              Một quyết định kỹ thuật rất sạch của module này là chia tách tuyệt đối giữa môi trường ngoại tuyến (<code>Train/</code>, <code>dataset_builder.py</code>, <code>raw_variant_generator.py</code>)
+              và gói suy luận gọn nhẹ (<code>eform_ai/</code> + <code>API/</code>). Mối liên kết duy nhất là tệp đóng gói TorchScript
+              <code>eform_excel_table_extractor_v2.eformmodel</code> (<code>3,480,070</code> bytes) có nhúng sẵn <code>metadata.json</code> bên trong archive.
+              Điều này được kiểm soát tự động bởi unit test <code>test_api_does_not_import_training_code</code> trong <code>tests/test_runtime_and_api.py</code>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Phân hệ / Tệp</th><th>Vai trò cốt lõi</th><th>Thành phần / Ký hiệu chính</th><th>Ghi chú kỹ thuật</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>dataset_builder.py</code></td><td>Thu thập, khử trùng &amp; gán nhãn gốc</td><td><code>sha256_file</code>, <code>clean_table_box</code>, <code>_split_workbooks</code></td><td>Loại 303/1232 file trùng, chia split theo 202 <code>layout_group</code></td></tr>
+                  <tr><td><code>raw_variant_generator.py</code></td><td>Sinh 15 biến thể vật lý Excel thật</td><td><code>FOOTER_TEMPLATES</code>, <code>AUX_TABLE_TEMPLATES</code>...</td><td>Xuất 1.500 file thật vào <code>Data/Raw_Variants/</code> + manifest</td></tr>
+                  <tr><td><code>Train/dataset_cache.py</code></td><td>Tiền mã hóa tensor &amp; cache ổ đĩa</td><td><code>CACHE_VERSION = "cache-v2.2-enriched"</code></td><td>Tiết kiệm chi phí đọc <code>openpyxl</code> qua 16 epoch</td></tr>
+                  <tr><td><code>Train/augmentations.py</code></td><td>13 phép biến đổi online khi huấn luyện</td><td><code>augment_training_sample</code>, <code>_crop_long_sheet</code></td><td>Chỉ chạy trên tập <code>train</code>, giữ nguyên 25% mẫu gốc</td></tr>
+                  <tr><td><code>Train/model.py</code></td><td>Định nghĩa mạng nơ-ron đa nhiệm</td><td><code>ConvBlock</code>, <code>AxialContextBlock</code>, <code>EFormAxialTableNet</code></td><td>839.420 tham số, 5 heads, hỗ trợ <code>torch.jit.script</code></td></tr>
+                  <tr><td><code>Train/train.py</code></td><td>Huấn luyện, đánh giá &amp; export TorchScript</td><td><code>BucketedBatchSampler</code>, <code>compute_multitask_loss</code></td><td>AdamW + OneCycleLR, xuất <code>.eformmodel</code> + báo cáo JSON</td></tr>
+                  <tr><td><code>Train/evaluate.py</code></td><td>Kiểm thử áp lực 13 tình huống unseen</td><td><code>_make_variant_workbooks</code>, <code>run_stress_evaluation</code></td><td>Đo <code>box_iou &gt;= 0.90</code> trên biến thể của tập test chưa thấy</td></tr>
+                  <tr><td><code>eform_ai/schema.py</code></td><td>Hợp đồng hằng số tensor &amp; lớp nhãn</td><td><code>FEATURE_CHANNELS = 60</code>, <code>CELL_CLASS_NAMES</code>...</td><td>Nguồn chân lý dùng chung giữa Train và Runtime</td></tr>
+                  <tr><td><code>eform_ai/encoder.py</code></td><td>Chuyển trang tính Excel thành tensor 60 kênh</td><td><code>encode_sheet</code>, <code>text_hash</code>, <code>row_code_sequence_spans</code></td><td>Bất biến tịnh tiến 100%, hỗ trợ cell trống có viền</td></tr>
+                  <tr><td><code>eform_ai/predictor.py</code></td><td>Load <code>.eformmodel</code> &amp; chạy suy luận CPU/GPU</td><td><code>load_torchscript_artifact</code>, <code>EFormPredictor</code></td><td>Lazy mở workbook <code>data_only=True</code> chỉ khi có công thức</td></tr>
+                  <tr><td><code>eform_ai/postprocess.py</code></td><td>Giải mã logits thành cấu trúc bảng thô</td><td><code>_split_component_by_model_starts</code>, <code>decode_predictions</code></td><td>BFS 4-connected, tách bảng xếp dọc, tổng hợp điểm cột/hàng</td></tr>
+                  <tr><td><code>eform_ai/extractor.py</code></td><td>Cây tiêu đề, gộp đa trang &amp; Guardrails</td><td><code>merge_repeated_header_tables</code>, <code>_safety_column_checks</code></td><td>Dựng cây phân cấp 9 loại hàng và 4 bộ kiểm tra an toàn cột</td></tr>
+                  <tr><td><code>API/main.py</code></td><td>FastAPI Production Service v2.0.0</td><td><code>lifespan</code>, <code>ExtractResponse</code>, <code>_validate_ooxml</code></td><td>Guard 50MB/500MB, Semaphore(4), Strict Schema <code>2.0</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 2 -->
+        <section class="chapter" id="ch-2">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 02</span>
+            <h2>Kiến trúc Tổng thể &amp; Sơ đồ Minh họa Tương tác</h2>
+          </div>
+
+          <div class="card">
+            
+<div class="diagram-controls">
+  <div>
+    <strong>Sơ đồ 1: Kiến trúc AI End-to-End (8 Tầng Xử lý)</strong>
+    <span style="color:var(--ink-soft);font-size:13px;margin-left:6px">Nhấn vào từng khối để xem chi tiết</span>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button type="button" class="btn btn-sm btn-primary" id="arch-play">Chạy tự động</button>
+    <button type="button" class="btn btn-sm" id="arch-step">Bước tiếp</button>
+    <button type="button" class="btn btn-sm" id="arch-reset">Đặt lại</button>
+  </div>
+</div>
+<div class="diagram-stage">
+  <svg id="arch-svg" class="interactive-svg" viewBox="0 0 980 280" role="img" aria-label="Kiến trúc AI End-to-End">
+    <defs>
+      <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <!-- Edges top row (1 -> 4) -->
+    <line class="svg-edge" data-from="arch_upload" data-to="arch_bounds" x1="215" y1="64" x2="255" y2="64" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+    <line class="svg-edge" data-from="arch_bounds" data-to="arch_encode" x1="455" y1="64" x2="495" y2="64" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+    <line class="svg-edge" data-from="arch_encode" data-to="arch_backbone" x1="695" y1="64" x2="735" y2="64" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+    <!-- Edge 4 -> 5 -->
+    <path class="svg-edge" data-from="arch_backbone" data-to="arch_heads" d="M 840 108 L 840 162" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+    <!-- Edges bottom row (5 -> 8 right-to-left) -->
+    <line class="svg-edge" data-from="arch_heads" data-to="arch_post" x1="735" y1="208" x2="695" y2="208" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+    <line class="svg-edge" data-from="arch_post" data-to="arch_guard" x1="495" y1="208" x2="455" y2="208" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+    <line class="svg-edge" data-from="arch_guard" data-to="arch_resp" x1="255" y1="208" x2="215" y2="208" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-m)"/>
+
+    <!-- Node 1 -->
+    <g class="svg-node" data-node="arch_upload">
+      <rect x="20" y="22" width="195" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+      <text x="34" y="46" font-size="12" font-weight="700" fill="#1e3a8a">1. OOXML &amp; Zip Guard</text>
+      <text x="34" y="65" font-size="11" fill="#1e40af">API/main.py</text>
+      <text x="34" y="83" font-size="11" fill="#334155">50MB up / 500MB unzip</text>
+    </g>
+    <!-- Node 2 -->
+    <g class="svg-node" data-node="arch_bounds">
+      <rect x="258" y="22" width="195" height="84" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+      <text x="272" y="46" font-size="12" font-weight="700" fill="#0c4a6e">2. Bounds &amp; Formula</text>
+      <text x="272" y="65" font-size="11" fill="#0369a1">predictor.py</text>
+      <text x="272" y="83" font-size="11" fill="#334155">ws._cells + lazy data_only</text>
+    </g>
+    <!-- Node 3 -->
+    <g class="svg-node" data-node="arch_encode">
+      <rect x="498" y="22" width="195" height="84" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+      <text x="512" y="46" font-size="12" font-weight="700" fill="#134e4a">3. Encoder 60 Kênh</text>
+      <text x="512" y="65" font-size="11" fill="#0f766e">encoder.py -> (60,H,W)</text>
+      <text x="512" y="83" font-size="11" fill="#334155">28 struct + 32 blake2b</text>
+    </g>
+    <!-- Node 4 -->
+    <g class="svg-node" data-node="arch_backbone">
+      <rect x="738" y="22" width="215" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+      <text x="752" y="46" font-size="12" font-weight="700" fill="#4c1d95">4. EFormAxialTableNet</text>
+      <text x="752" y="65" font-size="11" fill="#6d28d9">TorchScript 839.420 params</text>
+      <text x="752" y="83" font-size="11" fill="#334155">3-stage U-Net + Axial O(HW)</text>
+    </g>
+    <!-- Node 5 -->
+    <g class="svg-node" data-node="arch_heads">
+      <rect x="738" y="166" width="215" height="84" rx="10" fill="#fae8ff" stroke="#a21caf" stroke-width="1.8"/>
+      <text x="752" y="190" font-size="12" font-weight="700" fill="#701a75">5. 5 Task Heads</text>
+      <text x="752" y="209" font-size="11" fill="#86198f">cell(4), ts(1), col(5+1), row(9)</text>
+      <text x="752" y="227" font-size="11" fill="#334155">Attention 3-band + Row ID</text>
+    </g>
+    <!-- Node 6 -->
+    <g class="svg-node" data-node="arch_post">
+      <rect x="498" y="166" width="195" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+      <text x="512" y="190" font-size="12" font-weight="700" fill="#78350f">6. Postprocess &amp; Merge</text>
+      <text x="512" y="209" font-size="11" fill="#b45309">BFS 4-conn + split &gt;= 0.45</text>
+      <text x="512" y="227" font-size="11" fill="#334155">Gộp lặp tiêu đề đa trang</text>
+    </g>
+    <!-- Node 7 -->
+    <g class="svg-node" data-node="arch_guard">
+      <rect x="258" y="166" width="195" height="84" rx="10" fill="#ffe4e6" stroke="#be123c" stroke-width="1.8"/>
+      <text x="272" y="190" font-size="12" font-weight="700" fill="#881337">7. Hierarchy &amp; 4 Guardrails</text>
+      <text x="272" y="209" font-size="11" fill="#be123c">extractor.py</text>
+      <text x="272" y="227" font-size="11" fill="#334155">Chặn lệch 11b / đảo mã / #REF!</text>
+    </g>
+    <!-- Node 8 -->
+    <g class="svg-node" data-node="arch_resp">
+      <rect x="20" y="166" width="195" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+      <text x="34" y="190" font-size="12" font-weight="700" fill="#14532d">8. ExtractResponse v2.0</text>
+      <text x="34" y="209" font-size="11" fill="#15803d">Strict Pydantic Schema</text>
+      <text x="34" y="227" font-size="11" fill="#334155">JSON sạch + requiresReview</text>
+    </g>
+  </svg>
+</div>
+<div class="inspector-panel" id="arch-inspector">
+  <em>Nhấn vào bất kỳ khối nào trong sơ đồ hoặc bấm "Bước tiếp" / "Chạy tự động" để xem luồng dữ liệu qua 8 tầng xử lý.</em>
+</div>
+
+          </div>
+
+          <div class="card">
+            <h3>Sơ đồ 2: Biểu đồ Tuần tự (Sequence Diagram) — Chế độ Runtime vs Huấn luyện</h3>
+            <p style="margin-top:0;color:var(--ink-muted)">
+              Chuyển đổi qua lại giữa luồng phục vụ API thực tế và luồng xây dựng dữ liệu / huấn luyện ngoại tuyến, dùng nút điều khiển để theo dõi tuần tự từng thông điệp.
+            </p>
+            
+<div class="diagram-controls">
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button type="button" class="tab-btn active" data-seq-mode="infer">Luồng A: FastAPI Inference Runtime</button>
+    <button type="button" class="tab-btn" data-seq-mode="train">Luồng B: Data Build, Train &amp; Export</button>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button type="button" class="btn btn-sm" id="seq-prev">Bước trước</button>
+    <button type="button" class="btn btn-sm btn-primary" id="seq-next">Bước tiếp</button>
+  </div>
+</div>
+<div class="diagram-stage">
+  <svg class="interactive-svg" viewBox="0 0 940 390" role="img" aria-label="Sơ đồ tuần tự hệ thống AI">
+    <!-- Lifelines X: 95, 315, 535, 765 -->
+    <g stroke="#cbd5e1" stroke-dasharray="5 5" stroke-width="1.6">
+      <line x1="110" y1="54" x2="110" y2="375"/>
+      <line x1="340" y1="54" x2="340" y2="375"/>
+      <line x1="580" y1="54" x2="580" y2="375"/>
+      <line x1="820" y1="54" x2="820" y2="375"/>
+    </g>
+
+    <!-- Actor Headers: Inference -->
+    <g id="seq-actors-infer">
+      <rect x="30" y="14" width="160" height="36" rx="7" fill="#dbeafe" stroke="#1d4ed8"/><text x="110" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Client / .NET eForm</text>
+      <rect x="260" y="14" width="160" height="36" rx="7" fill="#e0f2fe" stroke="#0369a1"/><text x="340" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">FastAPI (main.py)</text>
+      <rect x="500" y="14" width="160" height="36" rx="7" fill="#ccfbf1" stroke="#0f766e"/><text x="580" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">EFormPredictor + Net</text>
+      <rect x="740" y="14" width="160" height="36" rx="7" fill="#fef3c7" stroke="#b45309"/><text x="820" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">Postprocess &amp; Guard</text>
+    </g>
+
+    <!-- Actor Headers: Train -->
+    <g id="seq-actors-train" style="display:none">
+      <rect x="30" y="14" width="160" height="36" rx="7" fill="#dbeafe" stroke="#1d4ed8"/><text x="110" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Data/Raw + Variants</text>
+      <rect x="260" y="14" width="160" height="36" rx="7" fill="#e0f2fe" stroke="#0369a1"/><text x="340" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">dataset_builder + cache</text>
+      <rect x="500" y="14" width="160" height="36" rx="7" fill="#ede9fe" stroke="#6d28d9"/><text x="580" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">train.py + Augment</text>
+      <rect x="740" y="14" width="160" height="36" rx="7" fill="#dcfce7" stroke="#15803d"/><text x="820" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">.eformmodel + Report</text>
+    </g>
+
+    <!-- 6 step rows -->
+    <g class="seq-msg-row">
+      <line x1="110" y1="92" x2="334" y2="92" stroke="#1d4ed8" stroke-width="2.2"/>
+      <polygon points="340,92 330,87 330,97" fill="#1d4ed8"/>
+      <text x="225" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-infer">1. POST /api/eform/extract (file &lt;= 50MB, Semaphore(4))</text>
+      <text x="225" y="84" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-train" style="display:none">1. Quét 1.232 workbook -> SHA-256 dedup -> 929 gốc</text>
+    </g>
+    <g class="seq-msg-row">
+      <line x1="340" y1="146" x2="574" y2="146" stroke="#0369a1" stroke-width="2.2"/>
+      <polygon points="580,146 570,141 570,151" fill="#0369a1"/>
+      <text x="460" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-infer">2. _validate_ooxml() (&lt;= 500MB unzip) -&gt; predict_excel()</text>
+      <text x="460" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-train" style="display:none">2. clean_table_box() + split 202 layout_group chống rò rỉ</text>
+    </g>
+    <g class="seq-msg-row">
+      <rect x="505" y="176" width="150" height="32" rx="6" fill="#ccfbf1" stroke="#0f766e"/>
+      <text x="580" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a" class="seq-text-infer">3. encode_sheet() (60, H, W)</text>
+      <text x="580" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#134e4a" class="seq-text-train" style="display:none">3. +1.500 biến thể + Cache</text>
+    </g>
+    <g class="seq-msg-row">
+      <rect x="495" y="230" width="170" height="32" rx="6" fill="#ede9fe" stroke="#6d28d9"/>
+      <text x="580" y="250" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95" class="seq-text-infer">4. TorchScript 5-Head Forward</text>
+      <text x="580" y="250" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95" class="seq-text-train" style="display:none">4. 13 Online Aug + BucketSampler</text>
+    </g>
+    <g class="seq-msg-row">
+      <line x1="580" y1="304" x2="814" y2="304" stroke="#b45309" stroke-width="2.2"/>
+      <polygon points="820,304 810,299 810,309" fill="#b45309"/>
+      <text x="700" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-infer">5. BFS, Split, Merge Multi-page, Hierarchy</text>
+      <text x="700" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a" class="seq-text-train" style="display:none">5. AdamW + OneCycleLR (16 epoch, best=14)</text>
+    </g>
+    <g class="seq-msg-row">
+      <line x1="820" y1="358" x2="116" y2="358" stroke="#15803d" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <polygon points="110,358 120,353 120,363" fill="#15803d"/>
+      <text x="465" y="349" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d" class="seq-text-infer">6. 4 Guardrails -&gt; ExtractResponse JSON v2.0 (200 OK)</text>
+      <text x="465" y="349" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d" class="seq-text-train" style="display:none">6. Export TorchScript (.eformmodel) + metadata.json</text>
+    </g>
+  </svg>
+</div>
+<div class="inspector-panel" id="seq-status"></div>
+
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 3 -->
+        <section class="chapter" id="ch-3">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 03</span>
+            <h2>Kỹ thuật Dữ liệu, Chống Rò rỉ (Anti-Leakage) &amp; 15+13 Biến thể</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>3.1. Thu thập, Khử trùng SHA-256 &amp; Làm sạch Biên</h3>
+              <ul>
+                <li><strong>Quét thô:</strong> <code>1,232</code> tệp Excel trong <code>Data/Raw</code>.</li>
+                <li><strong>Khử trùng SHA-256:</strong> Phát hiện và loại bỏ <strong>303</strong> tệp trùng lặp nhị phân hoàn toàn, giữ lại <strong>929</strong> workbook gốc duy nhất (<code>original</code>).</li>
+                <li><strong>Làm sạch biên tự động (<code>clean_table_box</code>):</strong> Gỡ dòng metadata không viền phía trên, dòng ghi chú/ký tên chân trang phía dưới và cột rỗng ngoài rìa. Tổng hợp ghi nhận <code>bottom_trimmed = 12</code>, <code>parse_error_count = 0</code>.</li>
+                <li><strong>Phương thức gán nhãn gốc:</strong> <code>standard_code_sequence = 914</code>, <code>negative_code_sequence = 10</code>, <code>positive_code_sequence = 4</code>, <code>curated_exact_output_alignment = 1</code> (kèm <code>HEADER_ONLY_TABLE = 20</code>).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>3.2. Chia tập Anti-Leakage theo Họ Bố cục (Layout Group)</h3>
+              <p>
+                Nếu chia ngẫu nhiên theo tên tệp, hai tệp cùng một biểu mẫu (chỉ khác tỉnh báo cáo) có thể rơi vào cả <code>train</code> và <code>test</code> gây ảo giác độ chính xác.
+                <code>_analyse_workbook()</code> băm chữ ký cấu trúc (<code>sheet_count, shape, merges, tables, headers</code>) thành <code>layout_group</code> gồm <strong>202</strong> họ bố cục
+                (trong đó <strong>95</strong> họ chỉ có 1–2 file đơn lẻ).
+              </p>
+              <ul>
+                <li><strong>Test-OOD (133 sheets):</strong> Các họ nhỏ (<code>&lt;= 2</code> workbook) có hash bucket <code>&lt; 15%</code> được đẩy toàn bộ vào <code>test_ood</code> — đảm bảo mô hình chưa từng nhìn thấy họ biểu mẫu này lúc train.</li>
+                <li><strong>Train / Val / Test-ID (1,894 / 152 / 250):</strong> Chia tất định bằng <code>stable_hash</code> bảo đảm ít nhất 1 workbook mỗi họ nằm ở <code>train</code>.</li>
+                <li><strong>Thừa kế Split 1.500 biến thể:</strong> <code>_load_variant_records()</code> nạp biến thể từ <code>Data/Raw_Variants/variants_manifest.jsonl</code> và bắt buộc gắn <code>split</code> &amp; <code>layout_group</code> giống hệt file cha.</li>
+                <li><strong>12 Kiểm định Toàn vẹn Dữ liệu:</strong> Toàn bộ 11 kiểm tra trong <code>dataset_report.json["validation"]</code> đều đạt <code>true</code> (<code>one_split_per_workbook</code>, <code>test_ood_has_no_family_leakage</code>, <code>augmentation_only_on_train</code>...).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3.3. Phân bố 16 Loại Mẫu trong <code>dataset.jsonl</code> (2,429 trang tính)</h3>
+            <div class="diagram-stage"><svg class="interactive-svg" viewBox="0 0 780 452" role="img" aria-label="Phân bố 16 loại mẫu trong dataset.jsonl"><text x="255" y="33" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">original</text><rect x="266" y="21" width="440" height="17" rx="4" fill="#1d4ed8" opacity="0.88"/><text x="714" y="33" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">929</text>
+<text x="255" y="59" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">borderless</text><rect x="266" y="47" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="59" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="85" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">extra_note_col</text><rect x="266" y="73" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="85" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="111" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">long_footer</text><rect x="266" y="99" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="111" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="137" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">no_code_row</text><rect x="266" y="125" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="137" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="163" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">shifted_pos</text><rect x="266" y="151" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="163" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="189" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">unmerged</text><rect x="266" y="177" width="51" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="325" y="189" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">107</text>
+<text x="255" y="215" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">multi_sheet_data</text><rect x="266" y="203" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="215" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">106</text>
+<text x="255" y="241" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">no_table_guide_sheet</text><rect x="266" y="229" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="241" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">106</text>
+<text x="255" y="267" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">swapped_cols</text><rect x="266" y="255" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="267" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">106</text>
+<text x="255" y="293" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">two_tables</text><rect x="266" y="281" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="293" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">106</text>
+<text x="255" y="319" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">combo_nocode_numtext_shifted</text><rect x="266" y="307" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="319" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">105</text>
+<text x="255" y="345" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">combo_unmerged_borderless_footer</text><rect x="266" y="333" width="50" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="324" y="345" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">105</text>
+<text x="255" y="371" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">numeric_text</text><rect x="266" y="359" width="48" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="322" y="371" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">102</text>
+<text x="255" y="397" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">blank_rows</text><rect x="266" y="385" width="29" height="17" rx="4" fill="#0f766e" opacity="0.88"/><text x="303" y="397" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">62</text>
+<text x="255" y="423" text-anchor="end" font-size="12" font-family="var(--font-mono)" fill="var(--ink)">col_mismatch</text><rect x="266" y="411" width="28" height="17" rx="4" fill="#be123c" opacity="0.88"/><text x="302" y="423" font-size="12" font-weight="700" font-family="var(--font-mono)" fill="var(--ink)">60</text></svg></div>
+          </div>
+
+          <div class="card">
+            <h3>3.4. Chiến lược 13 Online Augmentations &amp; Xử lý Bảng Dài</h3>
+            <p>
+              Bên cạnh <code>1.500</code> biến thể vật lý tĩnh và <code>670</code> công thức bổ sung cho họ ít mẫu (nâng mẫu tập huấn luyện hiệu dụng lên <strong>2,564</strong>),
+              <code>Train/augmentations.py</code> biến đổi ngẫu nhiên tức thì khi nạp batch (riêng 25% file gốc và các biến thể vật lý có thể giữ nguyên để ổn định chuẩn phân phối).
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Kỹ thuật Augmentation</th><th>Xác suất / Quy tắc</th><th>Tác dụng thực chiến</th></tr></thead>
+                <tbody>
+                  <tr><td><code>_synthesize_negative_sheet</code></td><td><code>7%</code> (nếu chưa có sheet âm tính)</td><td>Sinh trang tính chỉ có văn bản hướng dẫn/nhật ký để mô hình không hallucinate bảng trên sheet rác.</td></tr>
+                  <tr><td><code>_crop_long_sheet</code></td><td><code>65%</code> khi bảng &gt; 48 dòng</td><td>Giữ 8 dòng đầu + 8 dòng cuối (tối đa 42–44 dòng) để mô hình học ranh giới đầu/cuối bảng dài nghìn dòng mà không tràn RAM.</td></tr>
+                  <tr><td><code>Unmerge / Borderless / Style Drop</code></td><td><code>30%</code> / <code>30%</code> / <code>15%+25%</code></td><td>Buộc mô hình dựa vào ngữ cảnh dòng-cột và nội dung văn bản thay vì ỷ lại đường kẻ viền hay merged cell.</td></tr>
+                  <tr><td><code>Drop code row / Numeric text</code></td><td><code>28%</code> / <code>28%</code></td><td>Xóa dòng mã <code>(1),(2)</code> hoặc chuyển số int/float thành chuỗi định dạng dấu chấm/phẩy.</td></tr>
+                  <tr><td><code>Blank rows / Extra note / Swap cols</code></td><td><code>25%</code> / <code>20%</code> / <code>20%</code></td><td>Chèn dòng trống xen kẽ, thêm cột ghi chú phải, hoặc hoán đổi hợp lệ các cột dữ liệu kèm header.</td></tr>
+                  <tr><td><code>Body-only col_mismatch</code></td><td><code>20%</code> (khi đủ label+data)</td><td>Chỉ hoán đổi phần thân cột nhãn sang cột dữ liệu nhưng GIỮ NGUYÊN header để huấn luyện đầu dò <code>col_mismatch</code> (chống lỗi File B 11b).</td></tr>
+                  <tr><td><code>Multi-table stacking &amp; Meta/Footer</code></td><td><code>24%</code> stacked · <code>65%/75%</code> text</td><td>Ghép thêm bảng phụ trên/dưới (cách 2–5 dòng) và thêm mẫu metadata/footer tiếng Việt thực tế.</td></tr>
+                  <tr><td><code>4-side Translation Padding</code></td><td><code>80%</code></td><td>Dịch bảng ra khỏi A1 bằng cách đệm 1–6 hàng/cột rỗng hoặc text giả, rèn tính bất biến tịnh tiến.</td></tr>
+                  <tr><td><code>BucketedBatchSampler</code></td><td>Jitter <code>±6.0</code> hàng</td><td>Gom các sheet có chiều cao tương đồng vào batch để giảm padding thừa khi chạy Conv2D.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 4 -->
+        <section class="chapter" id="ch-4">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 04</span>
+            <h2>Mã hóa Lưới Excel thành Tensor 60 Kênh Bất biến Tịnh tiến</h2>
+          </div>
+
+          <div class="card">
+            <h3>4.1. Tại sao loại bỏ hoàn toàn Tọa độ Tuyệt đối (Row/Col Index)?</h3>
+            <p>
+              Trong <code>eform_ai/encoder.py</code>, ma trận đầu vào có kích thước <code>(60, H, W)</code> hoàn toàn <strong>không chứa kênh tọa độ hàng/cột</strong>.
+              Nếu biểu mẫu bị người dùng đẩy từ <code>A1</code> xuống <code>C6</code> (tình huống <code>08_shifted_C6</code>) hay chèn 5 dòng tiêu đề công văn phía trên,
+              tensor đặc trưng tại vùng bảng hầu như giữ nguyên vẹn tuyệt đối — kết hợp với kiến trúc CNN + Axial Pooling giúp mô hình bất biến với phép tịnh tiến.
+            </p>
+            <div class="callout">
+              <strong class="title">Hai điểm tinh tế trong cài đặt <code>encode_sheet()</code></strong>
+              <strong>(1) Quét thưa <code>ws._cells</code>:</strong> Khắc phục triệt để các file Excel có <code>ws.max_row = 1.048.576</code> do format rỗng.<br/>
+              <strong>(2) Không bỏ qua ô trống có định dạng:</strong> Dù ô không có text, nếu có thuộc tính viền (<code>CH_BORDER</code>), in đậm (<code>CH_BOLD</code>) hay căn giữa (<code>CH_CENTERED</code>), các kênh style vẫn bật <code>1.0</code> để giữ liên kết đường biên bảng.<br/>
+              <strong>(3) Tách cụm bảng đặt cạnh nhau:</strong> <code>row_code_sequence_spans()</code> chia dãy mã cột trên cùng hàng thành các cụm riêng nếu khoảng cách giữa 2 cột chứa mã <code>&gt;= 3</code> cột.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>4.2. Trình Mô phỏng Tương tác 60 Kênh &amp; BLAKE2b Text Hash (Chạy Thuật toán Thật Trên Trình Duyệt)</h3>
+            <p style="margin-top:0;color:var(--ink-muted)">
+              Nhập nội dung một ô Excel bất kỳ (hoặc chọn nhanh kịch bản mẫu) để quan sát đồng thời vector 28 kênh cấu trúc và 32 chiều Feature Hashing <code>hashlib.blake2b(digest_size=4)</code> L2-normalized được tính trực tiếp bằng thuật toán BLAKE2b thuần JS khớp 100% logic của <code>eform_ai/encoder.py</code>.
+            </p>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"I. TỔNG SỐ VIỆC ĐÃ THỤ LÝ:","d":"text","b":1,"c":0,"bd":1,"rs":1,"cs":1,"sq":0}'>Dòng Section (I.)</button>
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"(1)","d":"text","b":1,"c":1,"bd":1,"rs":1,"cs":1,"sq":1}'>Mã cột (1)</button>
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"1.245,5","d":"text","b":0,"c":0,"bd":1,"rs":1,"cs":1,"sq":0}'>Số dạng chuỗi</button>
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"=SUM(C8:C45)","d":"formula","b":1,"c":0,"bd":1,"rs":1,"cs":1,"sq":0}'>Công thức =SUM</button>
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"#REF!","d":"error","b":0,"c":0,"bd":1,"rs":1,"cs":1,"sq":0}'>Lỗi #REF!</button>
+              <button type="button" class="btn btn-sm" data-sim-preset='{"t":"- Ghi chú: Không cộng dòng này","d":"text","b":0,"c":0,"bd":0,"rs":1,"cs":1,"sq":0}'>Ghi chú footer</button>
+            </div>
+
+            <div class="sim-controls">
+              <div class="field-group">
+                <label for="sim-cell-text">Giá trị chuỗi trong ô Excel</label>
+                <input type="text" id="sim-cell-text" value="Tổng số vụ việc đã giải quyết (12)"/>
+              </div>
+              <div class="field-group">
+                <label for="sim-cell-dtype">Kiểu ô openpyxl</label>
+                <select id="sim-cell-dtype">
+                  <option value="text">Chuỗi (string)</option>
+                  <option value="number">Số thuần (int/float)</option>
+                  <option value="formula">Công thức (=...)</option>
+                  <option value="date">Ngày/Giờ (temporal)</option>
+                  <option value="bool">Boolean</option>
+                  <option value="error">Formula Error</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="sim-rspan">Merge RowSpan</label>
+                <input type="number" id="sim-rspan" min="1" max="20" value="1"/>
+              </div>
+              <div class="field-group">
+                <label for="sim-cspan">Merge ColSpan</label>
+                <input type="number" id="sim-cspan" min="1" max="20" value="1"/>
+              </div>
+            </div>
+
+            <div class="check-row">
+              <label><input type="checkbox" id="sim-bold" checked/> Tô đậm (Bold)</label>
+              <label><input type="checkbox" id="sim-center"/> Căn giữa (Centered)</label>
+              <label><input type="checkbox" id="sim-border" checked/> Có viền (Border)</label>
+              <label><input type="checkbox" id="sim-codeseq"/> Thuộc dãy mã cột trên hàng</label>
+            </div>
+
+            <h4>28 Kênh Cấu trúc (<code>channels[0..27]</code>)</h4>
+            <div class="ch-grid" id="sim-struct-grid"></div>
+
+            <h4>32 Kênh Text Feature Hashing (<code>channels[28..59]</code> — BLAKE2b signed + L2 norm)</h4>
+            <div style="font-size:13px;color:var(--ink-muted);margin-bottom:6px">
+              Chuỗi chuẩn hóa (bỏ dấu tiếng Việt, thay số thành <code>&lt;N&gt;</code>, lấy max 256 ký tự): <code id="sim-folded-preview"></code>
+            </div>
+            <div class="bar-32" id="sim-hash-bars"></div>
+            <div style="font-size:12px;color:var(--ink-soft);margin-top:4px">Thanh xanh: chiều dương (+), Thanh đỏ: chiều âm (-); di chuột lên từng cột để xem giá trị chính xác.</div>
+          </div>
+
+          <div class="card">
+            <h3>4.3. Bảng Tham chiếu Đầy đủ 60 Kênh Đặc trưng (<code>eform_ai/schema.py</code>)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Chỉ số</th><th>Tên hằng số</th><th>Nhóm</th><th>Ý nghĩa mã hóa</th></tr></thead>
+                <tbody><tr><td><code>0</code></td><td><code>CH_NONEMPTY</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu ô chứa giá trị khác rỗng (sau khi làm sạch).</td></tr>
+<tr><td><code>1</code></td><td><code>CH_TEXT</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu ô là văn bản (không phải số thuần, ngày tháng, boolean hoặc lỗi công thức).</td></tr>
+<tr><td><code>2</code></td><td><code>CH_NUMERIC</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu giá trị Python là int/float (trừ bool).</td></tr>
+<tr><td><code>3</code></td><td><code>CH_NUMERIC_TEXT</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu là chuỗi nhưng khớp định dạng số Việt Nam/quốc tế (VD: '12.345', '45,2%').</td></tr>
+<tr><td><code>4</code></td><td><code>CH_FORMULA</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu ô lưu công thức Excel (=SUM(...), data_type == 'f').</td></tr>
+<tr><td><code>5</code></td><td><code>CH_TEMPORAL</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu là kiểu date/datetime/time hoặc chuỗi thời gian.</td></tr>
+<tr><td><code>6</code></td><td><code>CH_BOOLEAN</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu giá trị logic TRUE/FALSE.</td></tr>
+<tr><td><code>7</code></td><td><code>CH_FORMULA_ERROR</code></td><td><span class='pill pill-blue'>Data Type</span></td><td>1.0 nếu ô chứa #REF!, #VALUE!, #NAME?, #DIV/0!, #N/A, #NUM!, #NULL!.</td></tr>
+<tr><td><code>8</code></td><td><code>CH_BOLD</code></td><td><span class='pill pill-blue'>Style</span></td><td>1.0 nếu font có thuộc tính bold=True (tính cả khi ô đang trống nhưng có style).</td></tr>
+<tr><td><code>9</code></td><td><code>CH_CENTERED</code></td><td><span class='pill pill-blue'>Style</span></td><td>1.0 nếu căn giữa ngang/dọc — đặc trưng mạnh của dòng tiêu đề và mã cột.</td></tr>
+<tr><td><code>10</code></td><td><code>CH_BORDER</code></td><td><span class='pill pill-blue'>Style</span></td><td>1.0 nếu có bất kỳ cạnh viền top/bottom/left/right — phân lập bảng kể cả ô chưa điền.</td></tr>
+<tr><td><code>11</code></td><td><code>CH_MERGED</code></td><td><span class='pill pill-blue'>Merge</span></td><td>1.0 nếu ô nằm trong một vùng merged cell bất kỳ.</td></tr>
+<tr><td><code>12</code></td><td><code>CH_MERGE_ANCHOR</code></td><td><span class='pill pill-blue'>Merge</span></td><td>1.0 nếu ô là góc trên-trái (ô giữ chữ) của vùng merged cell.</td></tr>
+<tr><td><code>13</code></td><td><code>CH_MERGE_ROWSPAN</code></td><td><span class='pill pill-blue'>Merge</span></td><td>min(rowspan, 20) / 20.0 — cho biết độ sâu tiêu đề dọc.</td></tr>
+<tr><td><code>14</code></td><td><code>CH_MERGE_COLSPAN</code></td><td><span class='pill pill-blue'>Merge</span></td><td>min(colspan, 20) / 20.0 — cho biết tiêu đề nhóm nhiều cột con.</td></tr>
+<tr><td><code>15</code></td><td><code>CH_PLACEHOLDER</code></td><td><span class='pill pill-blue'>Pattern</span></td><td>1.0 nếu ô là '-', '–', '...', 'x', 'xx', 'xxx', 'khong', 'none', 'n/a'.</td></tr>
+<tr><td><code>16</code></td><td><code>CH_PAREN_CODE</code></td><td><span class='pill pill-blue'>Pattern</span></td><td>1.0 nếu khớp \(\s*\d+\s*\) — mã cột chuẩn như (1), (2), (10).</td></tr>
+<tr><td><code>17</code></td><td><code>CH_LETTER_CODE</code></td><td><span class='pill pill-blue'>Pattern</span></td><td>1.0 nếu là mã chữ cột 1–2 ký tự ([A-Z]{1,2}), VD: A, B, AA.</td></tr>
+<tr><td><code>18</code></td><td><code>CH_NEG_INT</code></td><td><span class='pill pill-blue'>Pattern</span></td><td>1.0 nếu là số nguyên âm (-1, -2...) dùng trong một số mẫu âm.</td></tr>
+<tr><td><code>19</code></td><td><code>CH_CODE_SEQ_ROW</code></td><td><span class='pill pill-blue'>Row Signal</span></td><td>1.0 cho toàn bộ các cột thuộc span của dãy mã cột phát hiện trên dòng đó.</td></tr>
+<tr><td><code>20</code></td><td><code>CH_ROMAN_CODE</code></td><td><span class='pill pill-blue'>Hierarchy</span></td><td>1.0 nếu đầu ô là chữ số La Mã (I., II., III...) — tín hiệu cấp section.</td></tr>
+<tr><td><code>21</code></td><td><code>CH_INT_INDEX</code></td><td><span class='pill pill-blue'>Hierarchy</span></td><td>1.0 nếu là chỉ mục số nguyên (1, 2, 1., 2.) — tín hiệu cấp item.</td></tr>
+<tr><td><code>22</code></td><td><code>CH_DECIMAL_INDEX</code></td><td><span class='pill pill-blue'>Hierarchy</span></td><td>1.0 nếu là chỉ mục thập phân nhiều cấp (1.1, 2.3.1) — tín hiệu subitem.</td></tr>
+<tr><td><code>23</code></td><td><code>CH_TEXT_LEN</code></td><td><span class='pill pill-blue'>Text Stats</span></td><td>min(1.0, log1p(len) / log1p(120)) — độ dài văn bản chuẩn hóa logarit.</td></tr>
+<tr><td><code>24</code></td><td><code>CH_ALPHA_RATIO</code></td><td><span class='pill pill-blue'>Text Stats</span></td><td>Tỷ lệ ký tự chữ cái trên tổng độ dài chuỗi.</td></tr>
+<tr><td><code>25</code></td><td><code>CH_UPPER_RATIO</code></td><td><span class='pill pill-blue'>Text Stats</span></td><td>Tỷ lệ chữ IN HOA trên tổng số chữ cái — phân biệt tiêu đề tổng/mục lớn.</td></tr>
+<tr><td><code>26</code></td><td><code>CH_BULLET_START</code></td><td><span class='pill pill-blue'>Text Stats</span></td><td>1.0 nếu bắt đầu bằng '-', '*', '•', '+' (tín hiệu ghi chú chân trang/detail).</td></tr>
+<tr><td><code>27</code></td><td><code>CH_HAS_COLON</code></td><td><span class='pill pill-blue'>Text Stats</span></td><td>1.0 nếu có dấu hai chấm ':' (tín hiệu dòng metadata kiểu 'Đơn vị tính:').</td></tr>
+<tr><td><code>28..59</code></td><td><code>CH_TEXT_HASH[0..31]</code></td><td><span class='pill pill-blue'>Semantics</span></td><td>32 chiều L2-normalized signed Feature Hashing (blake2b digest_size=4) từ word tokens (2x) + char 3-grams (1x).</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 5 -->
+        <section class="chapter" id="ch-5">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 05</span>
+            <h2>Giải phẫu Mạng Nơ-ron Đa nhiệm <code>EFormAxialTableNet</code></h2>
+          </div>
+
+          <div class="card">
+            <h3>5.1. Kiến trúc U-Net 3 Tầng + Bottleneck Ngữ cảnh Trục</h3>
+            
+<div class="diagram-stage">
+  <svg class="interactive-svg" viewBox="0 0 980 340" role="img" aria-label="Kiến trúc EFormAxialTableNet và 5 Head">
+    <defs>
+      <marker id="u-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+
+    <!-- Input -->
+    <rect x="18" y="28" width="115" height="62" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="75" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Input Tensor</text>
+    <text x="75" y="72" text-anchor="middle" font-size="11" fill="#0f766e">(B, 60, H, W)</text>
+
+    <!-- Enc1 -->
+    <rect x="165" y="28" width="125" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="227" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">enc1 (ConvBlock)</text>
+    <text x="227" y="72" text-anchor="middle" font-size="11" fill="#1d4ed8">C=40, H×W</text>
+    <line x1="133" y1="59" x2="165" y2="59" stroke="#475569" stroke-width="2" marker-end="url(#u-arr)"/>
+
+    <!-- Enc2 -->
+    <rect x="165" y="132" width="125" height="62" rx="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="227" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">enc2 + Pool1(ceil)</text>
+    <text x="227" y="176" text-anchor="middle" font-size="11" fill="#1d4ed8">C=80, H/2×W/2</text>
+    <line x1="227" y1="90" x2="227" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#u-arr)"/>
+
+    <!-- Enc3 + Bottleneck -->
+    <rect x="165" y="242" width="320" height="72" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="325" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4c1d95">Bottleneck: enc3 + AxialContextBlock × 2</text>
+    <text x="325" y="287" text-anchor="middle" font-size="11" fill="#5b21b6">C=120, ceil(H/4)×ceil(W/4) | Drop2d=0.10</text>
+    <text x="325" y="303" text-anchor="middle" font-size="10.5" fill="#475569">5×1 + 1×5 Depthwise + RowMean/Max + ColMean/Max -&gt; 7C -&gt; 1×1 Conv</text>
+    <line x1="227" y1="194" x2="227" y2="242" stroke="#475569" stroke-width="2" marker-end="url(#u-arr)"/>
+
+    <!-- Skip arrows -->
+    <line x1="290" y1="163" x2="465" y2="163" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#u-arr)"/>
+    <text x="378" y="156" text-anchor="middle" font-size="10.5" fill="#64748b">Skip C=80</text>
+
+    <line x1="290" y1="59" x2="465" y2="59" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#u-arr)"/>
+    <text x="378" y="52" text-anchor="middle" font-size="10.5" fill="#64748b">Skip C=40</text>
+
+    <!-- Dec2 -->
+    <rect x="465" y="132" width="145" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="537" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">dec2 (Up+Concat)</text>
+    <text x="537" y="176" text-anchor="middle" font-size="11" fill="#b45309">120+80 -&gt; 80</text>
+    <path d="M 485 278 L 537 278 L 537 194" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#u-arr)"/>
+
+    <!-- Dec1 -->
+    <rect x="465" y="28" width="145" height="62" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text x="537" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">dec1 (Up+Concat)</text>
+    <text x="537" y="72" text-anchor="middle" font-size="11" fill="#b45309">80+40 -&gt; 40 (H×W)</text>
+    <line x1="537" y1="132" x2="537" y2="90" stroke="#475569" stroke-width="2" marker-end="url(#u-arr)"/>
+
+    <!-- 5 Output Heads -->
+    <rect x="680" y="16" width="280" height="48" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+    <text x="692" y="37" font-size="11.5" font-weight="700" fill="#14532d">Head 1: cell_logits (B, 4, H, W)</text>
+    <text x="692" y="53" font-size="10.5" fill="#166534">outside | header_title | header_code | value</text>
+
+    <rect x="680" y="76" width="280" height="48" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+    <text x="692" y="97" font-size="11.5" font-weight="700" fill="#14532d">Head 2: table_start_logits (B, 1, H)</text>
+    <text x="692" y="113" font-size="10.5" fill="#166534">Xác suất dòng đầu bảng (tách bảng xếp chồng)</text>
+
+    <rect x="680" y="136" width="280" height="58" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.6"/>
+    <text x="692" y="156" font-size="11.5" font-weight="700" fill="#881337">Head 3 &amp; 4: col_role (B,5,W) + col_mismatch (B,1,W)</text>
+    <text x="692" y="172" font-size="10.5" fill="#be123c">Attention 3 băng [col_hdr, col_val, col_all] -&gt; 3C</text>
+    <text x="692" y="186" font-size="10.5" fill="#9f1239">Bắt lệch cột nhãn vào cột dữ liệu (11b File B)</text>
+
+    <rect x="680" y="206" width="280" height="58" rx="7" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+    <text x="692" y="226" font-size="11.5" font-weight="700" fill="#0c4a6e">Head 5: row_type_logits (B, 9, H)</text>
+    <text x="692" y="242" font-size="10.5" fill="#0369a1">Concat [row_summary, row_id_feat] (attended 2C)</text>
+    <text x="692" y="256" font-size="10.5" fill="#334155">grand_total, section, item, subitem, detail, data...</text>
+
+    <!-- Arrows from Dec1 to heads -->
+    <line x1="610" y1="45" x2="680" y2="40" stroke="#475569" stroke-width="1.8" marker-end="url(#u-arr)"/>
+    <line x1="610" y1="58" x2="680" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#u-arr)"/>
+    <line x1="610" y1="68" x2="680" y2="164" stroke="#475569" stroke-width="1.8" marker-end="url(#u-arr)"/>
+    <line x1="610" y1="78" x2="680" y2="232" stroke="#475569" stroke-width="1.8" marker-end="url(#u-arr)"/>
+  </svg>
+</div>
+
+            <div class="grid-3" style="margin-top:14px">
+              <div style="background:var(--surface-2);padding:12px;border-radius:8px;border:1px solid var(--border)">
+                <strong>GroupNorm + GELU</strong>
+                <p style="margin:6px 0 0;font-size:13.5px">Dùng <code>GroupNorm(8/4 groups)</code> thay cho BatchNorm vì kích thước các sheet trong một batch chênh lệch chiều cao/rộng lớn, thống kê batch nhỏ (12) kém ổn định và inference thường chạy <code>B=1</code>.</p>
+              </div>
+              <div style="background:var(--surface-2);padding:12px;border-radius:8px;border:1px solid var(--border)">
+                <strong>MaxPool2d(ceil_mode=True)</strong>
+                <p style="margin:6px 0 0;font-size:13.5px">Bảng Excel có chiều rộng nhỏ (VD: 5 hoặc 7 cột). <code>ceil_mode=True</code> ngăn sụp đổ kích thước lẻ xuống 0, sau đó decoder dùng <code>F.interpolate(..., size=skip.shape[-2:], mode="bilinear")</code> khớp đúng kích thước skip.</p>
+              </div>
+              <div style="background:var(--surface-2);padding:12px;border-radius:8px;border:1px solid var(--border)">
+                <strong>TorchScript Friendly</strong>
+                <p style="margin:6px 0 0;font-size:13.5px">Toàn bộ forward pass chỉ dùng Conv2d, Pooling, Interpolation và phép nhân ma trận tiêu chuẩn — biên dịch thẳng qua <code>torch.jit.script</code> mà không cần phụ thuộc đồ thị động phức tạp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>5.2. Tại sao chọn <code>AxialContextBlock</code> thay cho Self-Attention 2D?</h3>
+            <p>
+              Bảng Excel là lưới có cấu trúc trục hàng-cột rất rõ: một ô cần biết dòng mã cột phía trên (cùng cột, cách xa hàng chục/hàng trăm dòng) và tiêu đề tên chỉ tiêu ở cột bên trái (cùng hàng).
+              Nếu dùng 2D Self-Attention chuẩn trên sheet <code>2.400 × 20 = 48.000</code> ô, ma trận attention đòi hỏi bộ nhớ và tính toán <code>O((H·W)²) = 2,3 tỷ</code> phần tử, không thể chạy mượt trên CPU IIS nội bộ.
+              <code>AxialContextBlock</code> giải bài toán tầm xa bằng cách ghép 6 nhánh thành tensor <code>7·C</code> rồi chiếu qua <code>1×1 Conv</code> + kết nối phần dư (Residual):
+            </p>
+            <div class="formula-box">
+              h_ctx = Cat([ x, DepthwiseConv_5x1(x), DepthwiseConv_1x5(x), row_mean(x), row_max(x), col_mean(x), col_max(x) ]) &nbsp;// shape (B, 7C, H', W')<br/>
+              y = x + GELU( GroupNorm( Conv_1x1(h_ctx) ) ) &nbsp;// Độ phức tạp: O(H' · W') tuyến tính theo số ô!
+            </div>
+
+            <div class="grid-2" style="margin-top:14px">
+              <div>
+                <h4>Máy tính Kích thước Tensor qua từng Block</h4>
+                <div class="sim-controls" style="grid-template-columns:1fr 1fr">
+                  <div class="field-group"><label for="calc-h">Số dòng H</label><input type="number" id="calc-h" value="44" min="4" max="50000"/></div>
+                  <div class="field-group"><label for="calc-w">Số cột W</label><input type="number" id="calc-w" value="16" min="2" max="512"/></div>
+                </div>
+                <div class="inspector-panel" id="calc-output" style="margin-top:6px"></div>
+              </div>
+              <div>
+                <h4>Vùng Tiếp nhận của 1 Ô (Nhấn ô bất kỳ trên lưới 9×9)</h4>
+                <div id="axial-rf-grid" style="display:grid;grid-template-columns:repeat(9,1fr);gap:4px"></div>
+                <div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px">
+                  <span class="pill pill-blue">★ Ô đích</span>
+                  <span class="pill pill-amber">5×1 / 1×5 Cục bộ</span>
+                  <span class="pill pill-teal">Row / Col Global Mean+Max</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>5.3. Cơ chế Attention-Weighted Pooling ở 5 Head Đầu ra</h3>
+            <p>
+              Một điểm sáng kiến trúc trong <code>Train/model.py</code> là cách giảm chiều không gian 2D về vector cột <code>(B, C, W)</code> và vector hàng <code>(B, C, H)</code>
+              không chỉ bằng trung bình cộng đều (dễ bị pha loãng bởi hàng trăm ô trống), mà dùng <strong>xác suất nội suy từ chính <code>cell_logits</code></strong> làm trọng số chú ý:
+            </p>
+            <div class="code-box"><div class="code-head"><span>Train/model.py — Trích đoạn Attention Pooling cho Column &amp; Row Heads</span><button type="button" class="copy-btn">Chép mã</button></div><pre><code>cell_probs = torch.softmax(cell_logits, dim=1)
+hdr_w = (cell_probs[:, 1:2] + cell_probs[:, 2:3]).clamp_min(1e-4)  # header_title + header_code
+val_w = cell_probs[:, 3:4].clamp_min(1e-4)                         # value
+fg_w  = (1.0 - cell_probs[:, 0:1]).clamp_min(1e-4)                 # mọi ô foreground
+
+col_hdr = (feat * hdr_w).sum(dim=2) / hdr_w.sum(dim=2)  # Tóm tắt vùng tiêu đề của cột
+col_val = (feat * val_w).sum(dim=2) / val_w.sum(dim=2)  # Tóm tắt phần dữ liệu thân bảng của cột
+col_all = (feat * fg_w).sum(dim=2) / fg_w.sum(dim=2)    # Tóm tắt toàn bảng của cột
+col_feat = self.col_trunk(torch.cat([col_hdr, col_val, col_all], dim=1)) # Đối chiếu header vs body -&gt; col_mismatch!
+
+col_role_p = torch.softmax(col_role_logits, dim=1)
+row_id_w = (col_role_p[:, 1] + col_role_p[:, 2]).unsqueeze(1).unsqueeze(2).clamp_min(1e-4) # code_col + label_col
+row_id_feat = (feat * fg_w * row_id_w).sum(dim=3) / (fg_w * row_id_w).sum(dim=3)          # Tập trung vào cột STT &amp; Tên chỉ tiêu!</code></pre></div>
+            <p style="margin-bottom:0">
+              Nhờ ghép riêng <code>[col_hdr, col_val, col_all]</code>, đầu <code>col_mismatch_head</code> so sánh trực tiếp phân phối đặc trưng phần đầu cột và phần thân cột — nhận ra ngay lập tức khi cột mang tiêu đề số liệu lại chứa toàn chữ cái tên chỉ tiêu ở dưới thân.
+              Tương tự, <code>row_id_feat</code> tự động tập trung nhìn vào <code>code_col + label_col</code> của từng dòng để phân biệt chuẩn xác 9 loại dòng (<code>grand_total, section, item, subitem, detail...</code>).
+            </p>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 6 -->
+        <section class="chapter" id="ch-6">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 06</span>
+            <h2>Hàm Mất mát Đa nhiệm &amp; Diễn biến Huấn luyện 16 Epoch</h2>
+          </div>
+
+          <div class="card">
+            <h3>6.1. Công thức Hàm Mất mát Tổng hợp &amp; Cân bằng Lớp Hiếm</h3>
+            <div class="formula-box">
+              L_total = L_cell + 0.30 · L_table_start + 0.35 · L_col_role + 0.50 · L_col_mismatch + 0.25 · L_row_type<br/>
+              L_cell  = CrossEntropy(per_cell_boundary_weight) + 0.65 · MulticlassDiceLoss(probs, targets)
+            </div>
+            <div class="grid-2">
+              <div>
+                <ul>
+                  <li><strong>Boundary Weighting <code>2.5×</code> (<code>_boundary_weight_map</code>):</strong> Dùng <code>max_pool2d(3×3)</code> phát hiện ô giáp ranh giữa các lớp nhãn khác nhau và nhân trọng số Cross-Entropy lên <strong>2.5 lần</strong> ngay tại rìa đường viền bảng và ranh giữa header/body.</li>
+                  <li><strong><code>MulticlassDiceLoss (0.65)</code>:</strong> Tối ưu trực tiếp độ phủ IoU của từng lớp, giải quyết mất cân bằng mạnh khi lớp <code>header_code</code> chỉ chiếm vài dòng mỏng.</li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  <li><strong>BCE Trọng số Dương (Pos Weight):</strong> Lớp dòng mở đầu bảng (<code>table_start</code>) rất hiếm nên dùng <code>pos_weight = 8.0</code>; cột lệch cấu trúc (<code>col_mismatch</code>) dùng <code>pos_weight = 4.0</code> để tránh bỏ sót lỗi nhập sai.</li>
+                  <li><strong>Tối ưu hóa:</strong> <code>AdamW</code> (<code>lr=2e-3</code>, <code>wd=1e-4</code>), <code>OneCycleLR</code> (<code>pct_start=0.15</code>, cosine), <code>clip_grad_norm_(2.0)</code>, chọn checkpoint theo điểm tổng hợp ưu tiên <code>exact_region</code>, <code>exact_header</code> và <code>box_iou</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>6.2. Biểu đồ Diễn biến 16 Epoch (<code>training_report_v2.json</code> — 1311.1s CPU)</h3>
+            
+<div class="check-row">
+  <label><input type="checkbox" data-series="va_iou" checked/> <span style="color:#1d4ed8;font-weight:700">Val Box IoU</span></label>
+  <label><input type="checkbox" data-series="va_reg" checked/> <span style="color:#0f766e;font-weight:700">Val Exact Region</span></label>
+  <label><input type="checkbox" data-series="va_row" checked/> <span style="color:#6d28d9;font-weight:700">Val RowType Acc</span></label>
+  <label><input type="checkbox" data-series="tr_loss" checked/> <span style="color:#be123c;font-weight:700">Train Loss (chuẩn hóa / 1.36)</span></label>
+  <label><input type="checkbox" data-series="va_loss" checked/> <span style="color:#d97706;font-weight:700">Val Loss (chuẩn hóa / 1.36)</span></label>
+</div>
+<div class="diagram-stage">
+  <svg id="epoch-chart-svg" class="interactive-svg" viewBox="0 0 900 310" role="img" aria-label="Biểu đồ 16 epoch huấn luyện EFormAxialTableNet">
+    <line x1="56" y1="268.0" x2="870" y2="268.0" stroke="var(--border-strong)" stroke-dasharray="4 4"/><text x="48" y="272.0" text-anchor="end" font-size="11" fill="var(--ink-soft)">0%</text><line x1="56" y1="207.5" x2="870" y2="207.5" stroke="var(--border-strong)" stroke-dasharray="4 4"/><text x="48" y="211.5" text-anchor="end" font-size="11" fill="var(--ink-soft)">25%</text><line x1="56" y1="147.0" x2="870" y2="147.0" stroke="var(--border-strong)" stroke-dasharray="4 4"/><text x="48" y="151.0" text-anchor="end" font-size="11" fill="var(--ink-soft)">50%</text><line x1="56" y1="86.5" x2="870" y2="86.5" stroke="var(--border-strong)" stroke-dasharray="4 4"/><text x="48" y="90.5" text-anchor="end" font-size="11" fill="var(--ink-soft)">75%</text><line x1="56" y1="26.0" x2="870" y2="26.0" stroke="var(--border-strong)" stroke-dasharray="4 4"/><text x="48" y="30.0" text-anchor="end" font-size="11" fill="var(--ink-soft)">100%</text>
+    <line x1="761.5" y1="26" x2="761.5" y2="268" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="761.5" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Best Epoch 14</text>
+    <polyline data-line="tr_loss" fill="none" stroke="#be123c" stroke-width="2.4" points="56.0,26.0 110.3,220.5 164.5,238.6 218.8,249.6 273.1,252.4 327.3,257.3 381.6,259.9 435.9,260.8 490.1,260.9 544.4,262.0 598.7,263.6 652.9,264.0 707.2,265.2 761.5,265.2 815.7,265.4 870.0,265.8"/>
+    <polyline data-line="va_loss" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 3" points="56.0,216.6 110.3,242.1 164.5,259.3 218.8,263.6 273.1,264.0 327.3,263.0 381.6,266.1 435.9,265.8 490.1,267.0 544.4,267.3 598.7,267.4 652.9,267.5 707.2,267.6 761.5,267.6 815.7,267.6 870.0,267.6"/>
+    <polyline data-line="va_row"  fill="none" stroke="#6d28d9" stroke-width="2.4" points="56.0,40.4 110.3,27.4 164.5,28.0 218.8,27.1 273.1,26.9 327.3,26.5 381.6,26.8 435.9,26.9 490.1,26.6 544.4,26.3 598.7,26.2 652.9,26.2 707.2,26.2 761.5,26.2 815.7,26.2 870.0,26.2"/>
+    <polyline data-line="va_reg"  fill="none" stroke="#0f766e" stroke-width="2.6" points="56.0,75.4 110.3,43.5 164.5,32.4 218.8,27.6 273.1,30.8 327.3,27.6 381.6,27.6 435.9,27.6 490.1,26.0 544.4,26.0 598.7,26.0 652.9,26.0 707.2,26.0 761.5,26.0 815.7,26.0 870.0,26.0"/>
+    <polyline data-line="va_iou"  fill="none" stroke="#1d4ed8" stroke-width="2.8" points="56.0,31.2 110.3,29.0 164.5,27.1 218.8,26.4 273.1,27.1 327.3,26.2 381.6,26.2 435.9,26.2 490.1,26.0 544.4,26.0 598.7,26.0 652.9,26.0 707.2,26.0 761.5,26.0 815.7,26.0 870.0,26.0"/>
+    <text x="56.0" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E1</text><text x="110.3" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E2</text><text x="164.5" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E3</text><text x="218.8" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E4</text><text x="273.1" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E5</text><text x="327.3" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E6</text><text x="381.6" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E7</text><text x="435.9" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E8</text><text x="490.1" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E9</text><text x="544.4" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E10</text><text x="598.7" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E11</text><text x="652.9" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E12</text><text x="707.2" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E13</text><text x="761.5" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E14</text><text x="815.7" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E15</text><text x="870.0" y="294" text-anchor="middle" font-size="11" fill="var(--ink-soft)">E16</text>
+    <rect class="ep-hit" data-ep="1" x="28.9" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="2" x="83.1" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="3" x="137.4" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="4" x="191.7" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="5" x="245.9" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="6" x="300.2" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="7" x="354.5" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="8" x="408.7" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="9" x="463.0" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="10" x="517.3" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="11" x="571.5" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="12" x="625.8" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="13" x="680.1" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="14" x="734.3" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="15" x="788.6" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/><rect class="ep-hit" data-ep="16" x="842.9" y="26" width="54.3" height="242" fill="transparent" style="cursor:crosshair"/>
+  </svg>
+</div>
+<div class="inspector-panel" id="epoch-tooltip"><em>Di chuột lên các cột E1..E16 trên biểu đồ để xem thông số chính xác của từng epoch.</em></div>
+
+          </div>
+
+          <div class="card">
+            <h3>6.3. Bảng Đối chứng Toàn bộ Validation vs Test-ID vs Test-OOD &amp; 16 Epoch</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tập đánh giá</th><th>Số sheet</th><th>Cell Acc</th><th>Macro F1</th><th>Box IoU</th><th>Exact Region</th><th>Exact Header</th><th>Col Role</th><th>Row Type</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Validation (Best Epoch 14)</strong></td><td>152</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>99.93%</td></tr>
+                  <tr><td><strong>Test-ID (Cùng nhóm họ)</strong></td><td>250</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>99.94%</td></tr>
+                  <tr style="background:var(--amber-soft)"><td><strong>Test-OOD (Họ hoàn toàn mới)</strong></td><td>133</td><td>99.78%</td><td>99.71%</td><td>99.10%</td><td>98.50% (131/133)</td><td>99.25% (132/133)</td><td>99.82%</td><td>99.85%</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <details style="margin-top:12px">
+              <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Mở rộng bảng chi tiết 16 Epoch từ training_report_v2.json</summary>
+              <div class="table-wrap" style="margin-top:8px">
+                <table>
+                  <thead><tr><th>Epoch</th><th>Time</th><th>Train Loss</th><th>Train F1</th><th>Val Loss</th><th>Val F1</th><th>Box IoU</th><th>Exact Reg</th><th>Exact Hdr</th><th>Col Acc</th><th>Row Acc</th></tr></thead>
+                  <tbody><tr><td><strong>E1</strong></td><td>65.2s</td><td><code>1.3611</code></td><td><code>80.75%</code></td><td><code>0.2891</code></td><td><code>99.66%</code></td><td><code>97.87%</code></td><td><code>79.61%</code></td><td><code>96.71%</code></td><td><code>98.33%</code></td><td><code>94.05%</code></td></tr>
+<tr><td><strong>E2</strong></td><td>64.8s</td><td><code>0.2669</code></td><td><code>98.54%</code></td><td><code>0.1457</code></td><td><code>99.48%</code></td><td><code>98.75%</code></td><td><code>92.76%</code></td><td><code>98.03%</code></td><td><code>99.36%</code></td><td><code>99.44%</code></td></tr>
+<tr><td><strong>E3</strong></td><td>78.0s</td><td><code>0.1654</code></td><td><code>98.98%</code></td><td><code>0.0487</code></td><td><code>99.97%</code></td><td><code>99.54%</code></td><td><code>97.37%</code></td><td><code>98.03%</code></td><td><code>99.36%</code></td><td><code>99.16%</code></td></tr>
+<tr><td><strong>E4</strong></td><td>63.5s</td><td><code>0.1034</code></td><td><code>99.09%</code></td><td><code>0.0246</code></td><td><code>99.94%</code></td><td><code>99.84%</code></td><td><code>99.34%</code></td><td><code>100.00%</code></td><td><code>99.85%</code></td><td><code>99.54%</code></td></tr>
+<tr><td><strong>E5</strong></td><td>61.8s</td><td><code>0.0879</code></td><td><code>99.06%</code></td><td><code>0.0225</code></td><td><code>99.97%</code></td><td><code>99.56%</code></td><td><code>98.03%</code></td><td><code>100.00%</code></td><td><code>99.85%</code></td><td><code>99.65%</code></td></tr>
+<tr><td><strong>E6</strong></td><td>63.8s</td><td><code>0.0604</code></td><td><code>99.19%</code></td><td><code>0.0284</code></td><td><code>100.00%</code></td><td><code>99.93%</code></td><td><code>99.34%</code></td><td><code>100.00%</code></td><td><code>99.41%</code></td><td><code>99.79%</code></td></tr>
+<tr><td><strong>E7</strong></td><td>62.5s</td><td><code>0.0453</code></td><td><code>99.21%</code></td><td><code>0.0108</code></td><td><code>100.00%</code></td><td><code>99.92%</code></td><td><code>99.34%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.67%</code></td></tr>
+<tr><td><strong>E8</strong></td><td>63.5s</td><td><code>0.0406</code></td><td><code>99.24%</code></td><td><code>0.0126</code></td><td><code>99.99%</code></td><td><code>99.92%</code></td><td><code>99.34%</code></td><td><code>100.00%</code></td><td><code>99.95%</code></td><td><code>99.61%</code></td></tr>
+<tr><td><strong>E9</strong></td><td>61.1s</td><td><code>0.0402</code></td><td><code>99.34%</code></td><td><code>0.0059</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.75%</code></td></tr>
+<tr><td><strong>E10</strong></td><td>61.7s</td><td><code>0.0339</code></td><td><code>99.24%</code></td><td><code>0.0040</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.88%</code></td></tr>
+<tr><td><strong>E11</strong></td><td>61.7s</td><td><code>0.0249</code></td><td><code>99.29%</code></td><td><code>0.0032</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.93%</code></td></tr>
+<tr><td><strong>E12</strong></td><td>60.5s</td><td><code>0.0223</code></td><td><code>99.35%</code></td><td><code>0.0025</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.91%</code></td></tr>
+<tr><td><strong>E13</strong></td><td>61.8s</td><td><code>0.0159</code></td><td><code>99.50%</code></td><td><code>0.0025</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.91%</code></td></tr>
+<tr><td><strong>E14</strong> <span class='pill pill-teal'>Best</span></td><td>67.4s</td><td><code>0.0155</code></td><td><code>99.63%</code></td><td><code>0.0022</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.93%</code></td></tr>
+<tr><td><strong>E15</strong></td><td>55.4s</td><td><code>0.0147</code></td><td><code>99.64%</code></td><td><code>0.0022</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.95%</code></td><td><code>99.91%</code></td></tr>
+<tr><td><strong>E16</strong></td><td>55.4s</td><td><code>0.0126</code></td><td><code>99.76%</code></td><td><code>0.0022</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>99.95%</code></td><td><code>99.91%</code></td></tr></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 7 -->
+        <section class="chapter" id="ch-7">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 07</span>
+            <h2>Hậu xử lý Hình học thuần Nơ-ron &amp; 4 Tầng Guardrail Cột</h2>
+          </div>
+
+          <div class="card">
+            <h3>7.1. Giải mã Logits thành Vùng Bảng &amp; Trình Mô phỏng 4 Tình huống</h3>
+            <p>
+              <code>eform_ai/postprocess.py</code> và <code>eform_ai/extractor.py</code> chuyển ma trận xác suất thành cấu trúc bảng Excel hoàn chỉnh theo 6 công đoạn chặt chẽ, hoàn toàn dựa trên tín hiệu nơ-ron + thuật toán hình học/ngữ nghĩa an toàn (không chứa các luật hardcode theo tên biểu cụ thể):
+            </p>
+            <div class="tabs" style="border-bottom:none;margin-bottom:8px">
+              <button type="button" class="tab-btn active" data-post-case="normal">1. Bảng chuẩn</button>
+              <button type="button" class="tab-btn" data-post-case="stacked">2. Hai bảng xếp chồng</button>
+              <button type="button" class="tab-btn" data-post-case="multipage">3. Bảng lặp tiêu đề đa trang</button>
+              <button type="button" class="tab-btn" data-post-case="mismatch11b">4. File B đảo cột 11b</button>
+            </div>
+            <div class="inspector-panel" id="post-case-output">
+              <strong>Tình huống 1: Biểu chuẩn có 1 bảng &amp; mã cột (1)..(4)</strong> <span class="pill pill-amber">READY (An toàn - Không cảnh báo)</span>
+              <ol style="margin:8px 0 0;padding-left:20px">
+                <li><code>decode_predictions</code>: tìm 1 thành phần 4-connected, <code>header_bottom</code> tại dòng chứa <code>(1)..(4)</code>.</li>
+                <li><code>_assemble_row_hierarchy</code>: phân loại <code>grand_total</code> (Cộng), <code>section</code> (I.), <code>item</code> (1.), <code>data</code>.</li>
+                <li><code>_safety_column_checks</code>: <code>col_mismatch_score = 0.04 &lt; 0.55</code>, <code>codeOrderValid = True</code> -&gt; 0 issues.</li>
+                <li>Trả 1 table JSON sạch, <code>requiresReview = False</code>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>7.2. Cơ chế 4 Guardrail Bảo toàn Dữ liệu (<code>_safety_column_checks</code>)</h3>
+            <div class="grid-2">
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px">
+                <span class="pill pill-rose">Check #1 · AI Column Mismatch</span>
+                <p style="margin:6px 0 0;font-size:13.8px">Nếu <code>col_mismatch_scores[c] &gt;= 0.55</code> tại bất kỳ cột nào thuộc bảng, sinh cảnh báo <code>AI_COLUMN_MISMATCH</code> mức <code>error</code> và đặt <code>requiresReview = True</code>.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px">
+                <span class="pill pill-rose">Check #2 · Label Under Numbered Code</span>
+                <p style="margin:6px 0 0;font-size:13.8px">Nếu cột có vai trò <code>label_col</code> nhưng phần header cột đó lại mang mã cột số đếm như <code>(1), (2)</code> — bắt chính xác trường hợp người dùng đẩy cột tên chỉ tiêu sang cột số liệu.</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px">
+                <span class="pill pill-amber">Check #3 · Out-of-Order Column Codes</span>
+                <p style="margin:6px 0 0;font-size:13.8px">Kiểm tra dãy mã cột số nguyên có độ dài <code>&gt;= 3</code> không tăng đơn điệu (bắt tình huống kéo nhầm vị trí hai cột cạnh nhau làm đổi thứ tự mã cột).</p>
+              </div>
+              <div style="border:1px solid var(--border);border-radius:8px;padding:12px">
+                <span class="pill pill-amber">Check #4 · Excel Formula Errors</span>
+                <p style="margin:6px 0 0;font-size:13.8px">Thống kê số ô công thức bị lỗi như <code>#REF!</code>, <code>#DIV/0!</code>, <code>#NAME?</code>, <code>#VALUE!</code>, <code>#N/A</code> để cảnh báo người nhập kiểm tra lại trước khi lưu DB.</p>
+              </div>
+            </div>
+            <div class="callout teal" style="margin-top:14px">
+              <strong class="title">Gộp bảng lặp tiêu đề đa trang (<code>merge_repeated_header_tables</code>)</strong>
+              Khi một biểu mẫu dài xuất từ PDF sang Excel bị ngắt thành nhiều khúc nối tiếp trên cùng sheet (khoảng cách dòng <code>0 &lt;= gap &lt;= 4</code>) và có cùng chiều rộng cột,
+              bộ giải mã so khớp chuỗi header chuẩn hóa: nếu độ tương đồng <code>&gt;= 0.85</code> (hoặc nhận diện trường hợp cắt lửng ngay giữa nhóm tiêu đề gộp),
+              hệ thống gộp thành một bảng thống nhất, tự động cắt bỏ các dòng header lặp ở khúc dưới và đánh số lại <code>rowIndex</code> liên tục.
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 8 -->
+        <section class="chapter" id="ch-8">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 08</span>
+            <h2>Đóng gói TorchScript <code>.eformmodel</code> &amp; Dịch vụ FastAPI Production</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>8.1. Tệp đóng gói <code>.eformmodel</code> tự chứa</h3>
+              <p>
+                Hàm <code>export_torchscript_artifact()</code> kiểm tra model qua <code>torch.jit.script</code> và ghi gói ZIP nhị phân tại:
+              </p>
+              <ul>
+                <li><code>Train/Output_Local/eform_excel_table_extractor_v2.eformmodel</code> (<code>3,480,070</code> bytes)</li>
+                <li><code>API/models/eform_excel_table_extractor_v2.eformmodel</code> (bản triển khai dịch vụ)</li>
+              </ul>
+              <p>
+                Khi khởi động, <code>load_torchscript_artifact()</code> nạp cả <code>metadata.json</code> nhúng bên trong bằng tham số <code>_extra_files</code>
+                và kiểm tra bắt buộc trường <code>format_version == "eformmodel-2.0"</code> cùng đầy đủ danh sách tên lớp đầu ra trước khi cho phép nhận traffic.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>8.2. Bảo mật, Concurrency &amp; Contract ở <code>API/main.py</code></h3>
+              <ul>
+                <li><strong>Singleton Lifespan &amp; Giới hạn đồng thời:</strong> Model chỉ nạp 1 lần vào RAM qua FastAPI <code>lifespan</code>; dùng <code>asyncio.Semaphore(4)</code> trên CPU (<code>1</code> trên CUDA) ngăn nghẽn CPU/OOM khi nhiều cán bộ gửi đồng loạt.</li>
+                <li><strong>Chống DoS &amp; Zip Bomb:</strong> Chỉ nhận <code>.xlsx/.xlsm</code>, đọc stream theo khối 1 MB cắt ngay nếu quá <code>50 MB</code>; giải nén kiểm tra tổng dung lượng XML bung ra <code>&lt;= 500 MB</code> và bắt buộc có <code>[Content_Types].xml</code> + <code>xl/workbook.xml</code>.</li>
+                <li><strong>Pydantic Strict Schema v2.0:</strong> Toàn bộ model dùng <code>extra="forbid"</code> chặn thừa/thiếu trường hợp đồng JSON.</li>
+                <li><strong>Endpoints:</strong> <code>GET /health</code>, <code>GET /api/eform/model</code>, <code>POST /api/eform/extract</code> (flag <code>requiresReview</code> kích hoạt nếu confidence <code>&lt; 0.75</code> hoặc có lỗi Guardrail).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 9 -->
+        <section class="chapter" id="ch-9">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 09</span>
+            <h2>Kiểm thử Tự động &amp; 13 Kịch bản Stress Test Unseen</h2>
+          </div>
+
+          <div class="card">
+            <h3>9.1. Kết quả Unit &amp; Contract Test Thực tế (<code>tests/test_runtime_and_api.py</code>)</h3>
+            <p>
+              Chạy thực tế bằng <code>py -3.10 -m pytest "d:\HoangTV\eform_btp1\eform_btp\Module\AI Import\tests\test_runtime_and_api.py" -q</code>
+              ghi nhận <strong><code>2 passed</code></strong> trong 8.36 giây (kèm 1 DeprecationWarning từ PyTorch cho <code>torch.jit.load</code>):
+            </p>
+            <ul>
+              <li><code>test_api_does_not_import_training_code</code>: Khẳng định khi import <code>API.main</code> không có module nào thuộc <code>Train</code> được nạp vào bộ nhớ runtime.</li>
+              <li><code>test_fastapi_endpoints_schema_and_guardrails</code>: Kiểm thử end-to-end các endpoint <code>/health</code>, <code>/api/eform/model</code>, <code>/api/eform/extract</code>, strict schema và các guardrail an toàn.</li>
+            </ul>
+
+            <h3>9.2. Bộ 13 Kịch bản Nhiễu Unseen trong <code>Train/evaluate.py</code></h3>
+            <p>
+              Để đánh giá khả năng chịu biến dạng thực tế trên những họ biểu mẫu lấy từ <code>test_id</code> &amp; <code>test_ood</code> (ngưỡng đạt <code>box_iou &gt;= 0.90</code>),
+              <code>_make_variant_workbooks()</code> tạo 13 biến thể trực tiếp bằng <code>openpyxl</code> gồm:
+              <code>01_original</code>, <code>02_unmerged</code>, <code>03_borderless</code>, <code>04_no_code_row</code>, <code>05_numeric_text</code>,
+              <code>06_blank_row</code>, <code>07_long_footer</code>, <code>08_shifted_C6</code>, <code>09_extra_note_col</code>, <code>10_two_tables</code>,
+              <code>11_multi_sheet</code> (kèm sheet hướng dẫn ở vị trí 0), <code>12_swapped_cols</code> và <code>13_col_mismatch_11b</code>.
+            </p>
+          </div>
+        </section>
+
+        <!-- CHƯƠNG 10 -->
+        <section class="chapter" id="ch-10">
+          <div class="chapter-header">
+            <span class="chapter-tag">CHƯƠNG 10</span>
+            <h2>Đánh giá Khách quan Rủi ro Kỹ thuật &amp; Lộ trình Nâng cấp</h2>
+          </div>
+
+          <div class="card">
+            <div class="grid-2">
+              <div>
+                <h4>Điểm mạnh Kiến trúc đã Chứng minh</h4>
+                <ul>
+                  <li>Siêu gọn (<code>839.420</code> params, <code>~3,32 MiB</code>) chạy CPU IIS không cần GPU đắt đỏ.</li>
+                  <li>Bất biến tịnh tiến 100% nhờ biểu diễn 60 kênh không tọa độ + Axial Pooling <code>O(H·W)</code>.</li>
+                  <li>Chủ động chặn sai dữ liệu bằng <code>col_mismatch_head</code> + 4 Guardrail trước khi đẩy về DB.</li>
+                  <li>Chống rò rỉ dữ liệu chặt chẽ theo 202 <code>layout_group</code> &amp; thừa kế split cho 1.500 biến thể.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>4 Giới hạn Kỹ thuật &amp; Hướng Khắc phục</h4>
+                <ul>
+                  <li><strong>1. Nhãn bán tự động:</strong> 914/929 file gốc được gán nhãn bằng <code>standard_code_sequence</code> kết hợp <code>clean_table_box</code> (chỉ có 1 file curated đối chiếu tay toàn diện trong <code>dataset_report.json</code>) -&gt; cần mở rộng tập Golden Benchmark được con người kiểm định độc lập 100%.</li>
+                  <li><strong>2. Chưa tự ánh xạ ngữ nghĩa mất mã cột:</strong> Nếu cả file vừa mất dòng mã <code>(1)..(k)</code> vừa đổi tên hoàn toàn tiêu đề, AI định vị được vùng bảng tốt nhưng bước ánh xạ vào mã DB cần tích hợp thêm embedding tiếng Việt (như <code>BGE-M3</code>) hoặc đối chiếu tên chỉ tiêu trực tiếp trên eForm.</li>
+                  <li><strong>3. Giới hạn crop bảng cực dài:</strong> Lúc train bảng &gt;48 dòng được cắt còn 42–44 dòng (<code>_crop_long_sheet</code>), cần theo dõi thêm với biểu đặc thù hàng nghìn dòng có cấu trúc phần giữa biến động mạnh.</li>
+                  <li><strong>4. Chuẩn hóa Runtime Torch:</strong> PyTorch <code>2.12.0</code> cảnh báo deprecation cho <code>torch.jit.load</code> -&gt; có thể cân nhắc xuất <code>torch.export</code> hoặc ONNX Runtime ở phiên bản kế tiếp.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.__EPOCH_HISTORY__ = [{"epoch": 1, "seconds": 65.2, "train": {"cell_accuracy": 0.889894808915986, "outside_f1": 0.8620974234523833, "outside_iou": 0.7576197129880635, "header_title_f1": 0.8403142578215798, "header_title_iou": 0.7246051471177744, "header_code_f1": 0.5973968347877532, "header_code_iou": 0.4259200674891912, "value_f1": 0.9300796432791535, "value_iou": 0.8692980159100021, "foreground_iou": 0.8850732270398961, "macro_f1": 0.8074720398352175, "loss": 1.3611013607322415, "cell_loss": 0.6652905150917889, "col_role_acc": 0.7989105315285573, "row_type_acc": 0.7176817798534085}, "validation": {"cell_accuracy": 0.998425944144165, "outside_f1": 0.996395651146301, "outside_iou": 0.9928171916396821, "header_title_f1": 0.9938599517074854, "header_title_iou": 0.9877948436642896, "header_code_f1": 0.9963798384851017, "header_code_iou": 0.9927857935627081, "value_f1": 0.9996028725551842, "value_iou": 0.9992060604055708, "foreground_iou": 0.9982455635767494, "macro_f1": 0.996559578473518, "loss": 0.2891171116095323, "cell_loss": 0.08413428240097486, "col_role_acc": 0.9833251593918587, "row_type_acc": 0.9405243709308464, "box_iou": 0.9787184976329717, "box_iou_at_50": 0.9967105263157895, "exact_region": 0.7960526315789473, "exact_header": 0.9671052631578947}}, {"epoch": 2, "seconds": 64.8, "train": {"cell_accuracy": 0.9821417533155552, "outside_f1": 0.9712738635638961, "outside_iou": 0.9441520237142568, "header_title_f1": 0.9906912077490401, "header_title_iou": 0.9815541243226478, "header_code_f1": 0.9935028613226625, "header_code_iou": 0.9870896032831737, "value_f1": 0.9859475922598623, "value_iou": 0.9722846518919982, "foreground_iou": 0.9756370086376761, "macro_f1": 0.9853538812238652, "loss": 0.26689495899584853, "cell_loss": 0.08480993976604335, "col_role_acc": 0.9687052635083397, "row_type_acc": 0.9003922312899348}, "validation": {"cell_accuracy": 0.9983680744435828, "outside_f1": 0.9968171637392432, "outside_iou": 0.9936545240893067, "header_title_f1": 0.9951382136407834, "header_title_iou": 0.9903234724910146, "header_code_f1": 0.98760671991187, "header_code_iou": 0.9755168661588683, "value_f1": 0.999511755116227, "value_iou": 0.9990239867659223, "foreground_iou": 0.9984457971765316, "macro_f1": 0.9947684631020309, "loss": 0.145729976777847, "cell_loss": 0.06221928189580257, "col_role_acc": 0.9936243256498284, "row_type_acc": 0.9943691712123878, "box_iou": 0.9874920841542361, "box_iou_at_50": 0.993421052631579, "exact_region": 0.9276315789473685, "exact_header": 0.9802631578947368}}, {"epoch": 3, "seconds": 78.0, "train": {"cell_accuracy": 0.9858859037850379, "outside_f1": 0.9776158279992793, "outside_iou": 0.9562118181917533, "header_title_f1": 0.9957490024085991, "header_title_iou": 0.9915339937892089, "header_code_f1": 0.997684364243246, "header_code_iou": 0.9953794280481205, "value_f1": 0.9882646526279983, "value_iou": 0.9768015471585838, "foreground_iou": 0.9801560573118125, "macro_f1": 0.9898284618197807, "loss": 0.16540227847209177, "cell_loss": 0.05317923792820613, "col_role_acc": 0.9734309829551052, "row_type_acc": 0.9275859381089718}, "validation": {"cell_accuracy": 0.9997800951377878, "outside_f1": 0.9994399080270023, "outside_iou": 0.9988804431088327, "header_title_f1": 0.9994455225949542, "header_title_iou": 0.9988916597395401, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999089893683035, "value_iou": 0.9998179953009696, "foreground_iou": 0.9997264179469827, "macro_f1": 0.9996986049975649, "loss": 0.04870906257285522, "cell_loss": 0.010954050060648184, "col_role_acc": 0.9936243256498284, "row_type_acc": 0.9915537568185817, "box_iou": 0.9953790726817042, "box_iou_at_50": 1.0, "exact_region": 0.9736842105263158, "exact_header": 0.9802631578947368}}, {"epoch": 4, "seconds": 63.5, "train": {"cell_accuracy": 0.9863556652154851, "outside_f1": 0.9776265397465624, "outside_iou": 0.9562323140745624, "header_title_f1": 0.9982891321109374, "header_title_iou": 0.9965841083611918, "header_code_f1": 0.9992538427100432, "header_code_iou": 0.9985087980912616, "value_f1": 0.9885324985226788, "value_iou": 0.9773250223846597, "foreground_iou": 0.9807808539617547, "macro_f1": 0.9909255032725556, "loss": 0.10342580533831063, "cell_loss": 0.03632318940274477, "col_role_acc": 0.9876449407023223, "row_type_acc": 0.948284404806144}, "validation": {"cell_accuracy": 0.9996064860360413, "outside_f1": 0.999115148655026, "outside_iou": 0.9982318618494725, "header_title_f1": 0.9990992863576525, "header_title_iou": 0.9982001938252804, "header_code_f1": 0.9994425863991081, "header_code_iou": 0.9988857938718663, "value_f1": 0.9998097239342473, "value_iou": 0.9996195202646816, "foreground_iou": 0.9995681216169526, "macro_f1": 0.9993666863365085, "loss": 0.024617917262590848, "cell_loss": 0.008405991543370944, "col_role_acc": 0.9985286905345758, "row_type_acc": 0.9954249516100651, "box_iou": 0.9983552631578947, "box_iou_at_50": 1.0, "exact_region": 0.993421052631579, "exact_header": 1.0}}, {"epoch": 5, "seconds": 61.8, "train": {"cell_accuracy": 0.9868746328935917, "outside_f1": 0.9785226819409514, "outside_iou": 0.9579485169580493, "header_title_f1": 0.9983363954625643, "header_title_iou": 0.9966783168922186, "header_code_f1": 0.9967241379310344, "header_code_iou": 0.9934696683278914, "value_f1": 0.9889775039313837, "value_iou": 0.9781953495367759, "foreground_iou": 0.9817713168557979, "macro_f1": 0.9906401798164834, "loss": 0.08786365710776535, "cell_loss": 0.03834487697701972, "col_role_acc": 0.990974609891563, "row_type_acc": 0.9575550989914083}, "validation": {"cell_accuracy": 0.9998263908982535, "outside_f1": 0.9995577439042368, "outside_iou": 0.9991158788164565, "header_title_f1": 0.9990992863576525, "header_title_iou": 0.9982001938252804, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999834527493258, "value_iou": 0.9999669060462654, "foreground_iou": 0.9997840172786178, "macro_f1": 0.9996601207528039, "loss": 0.02252091560512781, "cell_loss": 0.007906060003174039, "col_role_acc": 0.9985286905345758, "row_type_acc": 0.9964807320077423, "box_iou": 0.995604066985646, "box_iou_at_50": 0.9967105263157895, "exact_region": 0.9802631578947368, "exact_header": 1.0}}, {"epoch": 6, "seconds": 63.8, "train": {"cell_accuracy": 0.9873283476130487, "outside_f1": 0.979176329788757, "outside_iou": 0.9592022191120747, "header_title_f1": 0.9994017581915744, "header_title_iou": 0.9988042317417141, "header_code_f1": 0.9997005475701575, "header_code_iou": 0.9994012744301416, "value_f1": 0.9891808091426996, "value_iou": 0.9785932222989863, "foreground_iou": 0.9819846598375325, "macro_f1": 0.9918648611732972, "loss": 0.06035264629776342, "cell_loss": 0.026742418264584098, "col_role_acc": 0.9919183889772125, "row_type_acc": 0.9671773121478762}, "validation": {"cell_accuracy": 0.9999884260598836, "outside_f1": 0.9999705284253337, "outside_iou": 0.9999410585877637, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999917263062094, "value_iou": 0.9999834527493257, "foreground_iou": 0.999985598248747, "macro_f1": 0.9999905636828859, "loss": 0.028353096129229434, "cell_loss": 0.004489479908862939, "col_role_acc": 0.9941147621383031, "row_type_acc": 0.9978884392046454, "box_iou": 0.9992690058479532, "box_iou_at_50": 1.0, "exact_region": 0.993421052631579, "exact_header": 1.0}}, {"epoch": 7, "seconds": 62.5, "train": {"cell_accuracy": 0.9875090608751411, "outside_f1": 0.9797134719210986, "outside_iou": 0.9602336647194607, "header_title_f1": 0.9995315307120277, "header_title_iou": 0.9990635001454757, "header_code_f1": 0.9998505965466459, "header_code_iou": 0.9997012377294068, "value_f1": 0.9892319691409154, "value_iou": 0.9786933687446913, "foreground_iou": 0.9821519626482818, "macro_f1": 0.9920818920801718, "loss": 0.045280700296390496, "cell_loss": 0.02202607100213144, "col_role_acc": 0.995310900505234, "row_type_acc": 0.9748598071955138}, "validation": {"cell_accuracy": 0.9999537042395342, "outside_f1": 0.9998821310702499, "outside_iou": 0.9997642899233943, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999669038557008, "value_iou": 0.9999338099020386, "foreground_iou": 0.9999423921653345, "macro_f1": 0.9999622587314877, "loss": 0.010807641334115313, "cell_loss": 0.0019228210171254782, "col_role_acc": 1.0, "row_type_acc": 0.9966566954073552, "box_iou": 0.9991776315789473, "box_iou_at_50": 1.0, "exact_region": 0.993421052631579, "exact_header": 1.0}}, {"epoch": 8, "seconds": 63.5, "train": {"cell_accuracy": 0.988052423144898, "outside_f1": 0.9805143136280795, "outside_iou": 0.9617734969065336, "header_title_f1": 0.9996510073197815, "header_title_iou": 0.9993022581463626, "header_code_f1": 0.9995729962850677, "header_code_iou": 0.9991463570788339, "value_f1": 0.9897619019890995, "value_iou": 0.9797313167439267, "foreground_iou": 0.9829882291255145, "macro_f1": 0.9923750548055071, "loss": 0.04058000628867399, "cell_loss": 0.021729571706025207, "col_role_acc": 0.9977245745943807, "row_type_acc": 0.9779116779319711}, "validation": {"cell_accuracy": 0.999918982419185, "outside_f1": 0.999793747605999, "outside_iou": 0.9995875802745537, "header_title_f1": 0.9999306470629031, "header_title_iou": 0.9998613037447989, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999503549620216, "value_iou": 0.999900714853058, "foreground_iou": 0.9998991862893354, "macro_f1": 0.9999186874077309, "loss": 0.012606032837468844, "cell_loss": 0.0024303999872734914, "col_role_acc": 0.9995095635115253, "row_type_acc": 0.9961288052085167, "box_iou": 0.9991776315789473, "box_iou_at_50": 1.0, "exact_region": 0.993421052631579, "exact_header": 1.0}}, {"epoch": 9, "seconds": 61.1, "train": {"cell_accuracy": 0.9897095665796253, "outside_f1": 0.9832642173712569, "outside_iou": 0.9670793869662515, "header_title_f1": 0.9997670115808949, "header_title_iou": 0.9995341317037078, "header_code_f1": 0.999663823170988, "header_code_iou": 0.9993278722957362, "value_f1": 0.991100939976654, "value_iou": 0.9823588694331028, "foreground_iou": 0.9852546984749732, "macro_f1": 0.9934489980249486, "loss": 0.04021073335227616, "cell_loss": 0.019865438827188962, "col_role_acc": 0.9965013994402239, "row_type_acc": 0.9793456523478121}, "validation": {"cell_accuracy": 0.9999537042395342, "outside_f1": 0.9998821310702499, "outside_iou": 0.9997642899233943, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999669038557008, "value_iou": 0.9999338099020386, "foreground_iou": 0.9999423921653345, "macro_f1": 0.9999622587314877, "loss": 0.005858560594228597, "cell_loss": 0.002088471982950488, "col_role_acc": 1.0, "row_type_acc": 0.9975365124054196, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 10, "seconds": 61.7, "train": {"cell_accuracy": 0.9880941147689942, "outside_f1": 0.9804798879563075, "outside_iou": 0.9617072545934123, "header_title_f1": 0.999610404491807, "header_title_iou": 0.9992211124347109, "header_code_f1": 0.9998056533287266, "header_code_iou": 0.9996113821840321, "value_f1": 0.9897896088539765, "value_iou": 0.9797856144907785, "foreground_iou": 0.9830582145801731, "macro_f1": 0.9924213886577045, "loss": 0.03387421796715795, "cell_loss": 0.019420867897069104, "col_role_acc": 0.9983702521120202, "row_type_acc": 0.9787849566055931}, "validation": {"cell_accuracy": 0.9999768521197672, "outside_f1": 0.9999410620616491, "outside_iou": 0.9998821310702499, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 0.9999834522016846, "value_iou": 0.9999669049510194, "foreground_iou": 0.9999711960826673, "macro_f1": 0.9999811285658333, "loss": 0.003963916405784682, "cell_loss": 0.0016169327382857983, "col_role_acc": 1.0, "row_type_acc": 0.9987682562027098, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 11, "seconds": 61.7, "train": {"cell_accuracy": 0.9886217234249446, "outside_f1": 0.9817157899340211, "outside_iou": 0.9640881987852995, "header_title_f1": 0.9998403291955784, "header_title_iou": 0.9996807093725483, "header_code_f1": 0.9998068047654824, "header_code_iou": 0.9996136841653431, "value_f1": 0.9900901280807817, "value_iou": 0.9803747399747946, "foreground_iou": 0.9836247837968619, "macro_f1": 0.992863262993966, "loss": 0.024931043093947433, "cell_loss": 0.014240595192502583, "col_role_acc": 0.998215112051299, "row_type_acc": 0.9802486848397896}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.0032271718507847534, "cell_loss": 0.0008061117506048714, "col_role_acc": 1.0, "row_type_acc": 0.9992961464015485, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 12, "seconds": 60.5, "train": {"cell_accuracy": 0.989517261349895, "outside_f1": 0.9831826585599192, "outside_iou": 0.9669216077368173, "header_title_f1": 0.9998484410091073, "header_title_iou": 0.9996969279515084, "header_code_f1": 0.9999786484466745, "header_code_iou": 0.9999572978051072, "value_f1": 0.9908315406287593, "value_iou": 0.9818296751427347, "foreground_iou": 0.984893403474324, "macro_f1": 0.9934603221611151, "loss": 0.022300270814400704, "cell_loss": 0.014426070061434282, "col_role_acc": 0.998967836452021, "row_type_acc": 0.9812204298470829}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.002531500649638474, "cell_loss": 0.000733825419536935, "col_role_acc": 1.0, "row_type_acc": 0.9991201830019356, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 13, "seconds": 61.8, "train": {"cell_accuracy": 0.991997757726458, "outside_f1": 0.9870046696312468, "outside_iou": 0.9743427635268117, "header_title_f1": 0.9999223102198621, "header_title_iou": 0.9998446325101903, "header_code_f1": 0.9999355656264095, "header_code_iou": 0.999871139555861, "value_f1": 0.993096294759615, "value_iou": 0.9862872582463349, "foreground_iou": 0.9885079123528245, "macro_f1": 0.9949897100592834, "loss": 0.015857542137382552, "cell_loss": 0.009408794221990665, "col_role_acc": 0.999341585462207, "row_type_acc": 0.984445864439007}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.00250241498892697, "cell_loss": 0.0006533435304076052, "col_role_acc": 1.0, "row_type_acc": 0.9991201830019356, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 14, "seconds": 67.4, "train": {"cell_accuracy": 0.994123273722676, "outside_f1": 0.9903188743458159, "outside_iou": 0.980823399768097, "header_title_f1": 0.999903921380238, "header_title_iou": 0.9998078612209047, "header_code_f1": 0.9999567735800121, "header_code_iou": 0.9999135508969095, "value_f1": 0.9949487500361128, "value_iou": 0.9899482738535601, "foreground_iou": 0.9915995618916299, "macro_f1": 0.9962820798355446, "loss": 0.015540708132995192, "cell_loss": 0.009373425517878786, "col_role_acc": 0.9990680645698119, "row_type_acc": 0.986849446082729}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.0021736085271606078, "cell_loss": 0.0005203748363643312, "col_role_acc": 1.0, "row_type_acc": 0.9992961464015485, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 15, "seconds": 55.4, "train": {"cell_accuracy": 0.9942861211015367, "outside_f1": 0.9907449019918362, "outside_iou": 0.981659546676694, "header_title_f1": 0.9998431546218642, "header_title_iou": 0.9996863584369581, "header_code_f1": 0.9998921553825247, "header_code_iou": 0.9997843340234644, "value_f1": 0.9950620070394612, "value_iou": 0.9901725419973595, "foreground_iou": 0.9917942581311097, "macro_f1": 0.9963855547589217, "loss": 0.01466510343108226, "cell_loss": 0.008890907691618596, "col_role_acc": 0.9991365281790707, "row_type_acc": 0.9863691117732835}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.002173497480376122, "cell_loss": 0.0005011382779160228, "col_role_acc": 0.9995095635115253, "row_type_acc": 0.9991201830019356, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}, {"epoch": 16, "seconds": 55.4, "train": {"cell_accuracy": 0.9962198585093662, "outside_f1": 0.9938504333932031, "outside_iou": 0.9877760388496991, "header_title_f1": 0.9999402312590514, "header_title_iou": 0.9998804696622808, "header_code_f1": 0.999978742852284, "header_code_iou": 0.9999574866082817, "value_f1": 0.9967235893059812, "value_iou": 0.9934685782320899, "foreground_iou": 0.9945573438710875, "macro_f1": 0.9976232492026299, "loss": 0.012585732594052849, "cell_loss": 0.007093683487151862, "col_role_acc": 0.9993340880335619, "row_type_acc": 0.989572655048693}, "validation": {"cell_accuracy": 1.0, "outside_f1": 1.0, "outside_iou": 1.0, "header_title_f1": 1.0, "header_title_iou": 1.0, "header_code_f1": 1.0, "header_code_iou": 1.0, "value_f1": 1.0, "value_iou": 1.0, "foreground_iou": 1.0, "macro_f1": 1.0, "loss": 0.0021619608025782956, "cell_loss": 0.0005027588351647585, "col_role_acc": 0.9995095635115253, "row_type_acc": 0.9991201830019356, "box_iou": 1.0, "box_iou_at_50": 1.0, "exact_region": 1.0, "exact_header": 1.0}}];
+    
+(function () {
+  // 1. Theme toggle
+  const body = document.body;
+  document.querySelectorAll('[data-action="toggle-theme"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.toggle('theme-dark');
+      const isDark = body.classList.contains('theme-dark');
+      document.querySelectorAll('[data-action="toggle-theme"]').forEach(b => {
+        b.textContent = isDark ? 'Chế độ Sáng' : 'Chế độ Tối';
+      });
+    });
+  });
+
+  // 2. Mobile drawer
+  const sidebar = document.getElementById('sidebar');
+  const toggleBtn = document.getElementById('mobile-menu-btn');
+  if (toggleBtn && sidebar) {
+    toggleBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+  }
+
+  // 3. TOC Search filter + Scroll Spy
+  const searchInput = document.getElementById('toc-search');
+  const tocLinks = Array.from(document.querySelectorAll('#toc-nav a'));
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      tocLinks.forEach(a => {
+        a.style.display = !q || a.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+  }
+
+  const chapters = Array.from(document.querySelectorAll('section.chapter'));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-18% 0px -70% 0px' });
+  chapters.forEach(ch => spy.observe(ch));
+
+  // 4. Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pre = btn.closest('.code-box').querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Đã chép';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    });
+  });
+
+  // 5. Generic tabs
+  document.querySelectorAll('[data-tabs]').forEach(container => {
+    const btns = container.querySelectorAll('.tab-btn');
+    const panes = container.querySelectorAll('.tab-pane');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        btns.forEach(b => b.classList.toggle('active', b === btn));
+        panes.forEach(p => p.classList.toggle('active', p.dataset.pane === target));
+      });
+    });
+  });
+
+  // 6. Interactive End-to-End Architecture Flow
+  const ARCH_INFO = {
+    arch_upload: {
+      title: '1. Tiếp nhận & Guard OOXML (API/main.py)',
+      file: 'API/main.py -> _save_upload(), _validate_ooxml()',
+      detail: 'Kiểm tra phần mở rộng (.xlsx/.xlsm), stream theo khối 1 MB chặn vượt 50 MB, giải nén kiểm tra tổng kích thước uncompressed <= 500 MB (chống Zip Bomb) và xác thực tối thiểu [Content_Types].xml + xl/workbook.xml.'
+    },
+    arch_bounds: {
+      title: '2. Đọc Sparse Bounds & Lazy Formula Cache (eform_ai/predictor.py)',
+      file: 'eform_ai/predictor.py -> predict(), _workbook_has_formulas()',
+      detail: 'Mở workbook chính (data_only=False) quét ws._cells tìm giá trị thực khác rỗng để tránh vùng rỗng 100.000 dòng do Excel lưu style thừa. Chỉ khi phát hiện cell.data_type == "f" mới mở lazy workbook thứ hai với data_only=True để lấy cached value cho công thức.'
+    },
+    arch_encode: {
+      title: '3. Mã hóa Tensor 60 Kênh Bất biến Tịnh tiến (eform_ai/encoder.py)',
+      file: 'eform_ai/encoder.py -> encode_sheet(), text_hash()',
+      detail: 'Tạo tensor float32 kích thước (60, H, W) không chứa bất kỳ tọa độ tuyệt đối (r, c) nào. 28 kênh đầu mã hóa kiểu dữ liệu, style (tô đậm/căn giữa/viền kể cả ô rỗng), thông tin merge (scale /20.0), dấu hiệu mã cột/chỉ mục. 32 kênh sau là text hash blake2b L2-normalized từ token từ (2x) + character 3-grams.'
+    },
+    arch_backbone: {
+      title: '4. Backbone U-Net 3 Tầng + 2× AxialContextBlock (Train/model.py)',
+      file: 'Train/model.py -> EFormAxialTableNet, AxialContextBlock',
+      detail: 'Encoder nén (60, H, W) -> (40, H, W) -> (80, ceil(H/2), ceil(W/2)) -> (120, ceil(H/4), ceil(W/4)). Ở bottleneck, 2 block AxialContextBlock kết hợp depthwise strip 5x1, 1x5 và global row/col mean+max để trao đổi ngữ cảnh toàn hàng/toàn cột với độ phức tạp O(H*W). Decoder nội suy bilinear + skip connection về (40, H, W).'
+    },
+    arch_heads: {
+      title: '5. 5 Task Heads Đa Nhiệm (Train/model.py)',
+      file: 'Train/model.py -> cell_head, table_start_head, col_role_head, col_mismatch_head, row_type_head',
+      detail: 'Xuất đồng thời 5 tensor: cell_logits (B,4,H,W), table_start_logits (B,1,H) để tách nhiều bảng xếp dọc, col_role_logits (B,5,W) + col_mismatch_logits (B,1,W) qua Attention 3 băng (col_hdr/col_val/col_all), và row_type_logits (B,9,H) phân biệt grand_total/section/item/subitem/detail...'
+    },
+    arch_post: {
+      title: '6. Hậu xử lý Hình học & Gộp Đa Trang (postprocess.py + extractor.py)',
+      file: 'eform_ai/postprocess.py -> decode_predictions() & eform_ai/extractor.py -> merge_repeated_header_tables()',
+      detail: 'Tìm thành phần liên thông 4-connected >= 4 ô foreground, tách nếu row prob table_start >= 0.45 (hoặc header_title >= 0.55), cắt biên chặt theo thành phần, dựng cây headerPath đa cấp từ merged cells, và gộp các đoạn bảng cách nhau 0..4 dòng có header giống >= 0.85.'
+    },
+    arch_guard: {
+      title: '7. Cây Phân cấp Hàng & 4 Guardrail An toàn Cột (extractor.py)',
+      file: 'eform_ai/extractor.py -> _assemble_row_hierarchy(), _safety_column_checks()',
+      detail: 'Dựng cấu trúc cha-con bằng stack cho 9 rowType. Chạy 4 bộ kiểm tra an toàn: (1) col_mismatch_scores >= 0.55, (2) cột nhãn nằm dưới mã cột số học (File B 11b), (3) mã cột số bị đảo thứ tự, (4) ô công thức lỗi (#REF!, #DIV/0!...). Đánh dấu requiresReview nếu confidence < 0.75 hoặc có lỗi nghiêm trọng.'
+    },
+    arch_resp: {
+      title: '8. Strict Contract JSON Schema v2.0 (API/main.py)',
+      file: 'API/main.py -> ExtractResponse (extra="forbid")',
+      detail: 'Trả JSON cấu trúc chặt chẽ gồm workbookName, sheets[], tables[] (sourceRange, columnCodeMapping, rows[], issues[], rowHierarchy[]), timingMs và flags requiresReview để backend .NET / UI Handsontable render trực tiếp hoặc chặn người dùng import sai cột.'
+    }
+  };
+
+  const archSteps = ['arch_upload', 'arch_bounds', 'arch_encode', 'arch_backbone', 'arch_heads', 'arch_post', 'arch_guard', 'arch_resp'];
+  const archInspector = document.getElementById('arch-inspector');
+  let archTimer = null;
+  let archIdx = -1;
+
+  function highlightArch(nodeId) {
+    const nodes = document.querySelectorAll('#arch-svg .svg-node');
+    const edges = document.querySelectorAll('#arch-svg .svg-edge');
+    nodes.forEach(n => {
+      n.classList.toggle('is-active', n.dataset.node === nodeId);
+      n.classList.toggle('is-dim', nodeId && n.dataset.node !== nodeId);
+    });
+    edges.forEach(e => {
+      e.classList.toggle('is-active', e.dataset.to === nodeId || e.dataset.from === nodeId);
+    });
+    const info = ARCH_INFO[nodeId];
+    if (info && archInspector) {
+      archInspector.innerHTML = '<strong>' + info.title + '</strong> <span class="pill pill-blue">' + info.file + '</span><p style="margin:6px 0 0">' + info.detail + '</p>';
+    }
+  }
+
+  document.querySelectorAll('#arch-svg .svg-node').forEach(n => {
+    n.addEventListener('click', () => {
+      if (archTimer) { clearInterval(archTimer); archTimer = null; }
+      archIdx = archSteps.indexOf(n.dataset.node);
+      highlightArch(n.dataset.node);
+    });
+  });
+
+  const btnArchPlay = document.getElementById('arch-play');
+  const btnArchStep = document.getElementById('arch-step');
+  const btnArchReset = document.getElementById('arch-reset');
+  if (btnArchStep) {
+    btnArchStep.addEventListener('click', () => {
+      if (archTimer) { clearInterval(archTimer); archTimer = null; }
+      archIdx = (archIdx + 1) % archSteps.length;
+      highlightArch(archSteps[archIdx]);
+    });
+  }
+  if (btnArchPlay) {
+    btnArchPlay.addEventListener('click', () => {
+      if (archTimer) { clearInterval(archTimer); archTimer = null; btnArchPlay.textContent = 'Chạy tự động'; return; }
+      btnArchPlay.textContent = 'Tạm dừng';
+      archIdx = (archIdx + 1) % archSteps.length;
+      highlightArch(archSteps[archIdx]);
+      archTimer = setInterval(() => {
+        archIdx = (archIdx + 1) % archSteps.length;
+        highlightArch(archSteps[archIdx]);
+      }, 1700);
+    });
+  }
+  if (btnArchReset) {
+    btnArchReset.addEventListener('click', () => {
+      if (archTimer) { clearInterval(archTimer); archTimer = null; }
+      if (btnArchPlay) btnArchPlay.textContent = 'Chạy tự động';
+      archIdx = -1;
+      document.querySelectorAll('#arch-svg .svg-node').forEach(n => n.classList.remove('is-active', 'is-dim'));
+      document.querySelectorAll('#arch-svg .svg-edge').forEach(e => e.classList.remove('is-active'));
+      if (archInspector) archInspector.innerHTML = '<em>Nhấn vào bất kỳ khối nào trong sơ đồ hoặc bấm "Bước tiếp" / "Chạy tự động" để xem luồng dữ liệu qua 8 tầng xử lý.</em>';
+    });
+  }
+
+  // 7. Interactive Sequence Diagram Stepper (Train vs Inference)
+  const SEQ_FLOWS = {
+    train: [
+      { msg: 'Bước 1: dataset_builder.py quét 1.232 file trong Data/Raw, tính SHA-256 loại 303 bản sao -> 929 file gốc duy nhất.', y: 92 },
+      { msg: 'Bước 2: clean_table_box() cắt 12 footer/biên thừa; _split_workbooks() chia 202 layout_group chống rò rỉ (train/val/test_id/test_ood).', y: 146 },
+      { msg: 'Bước 3: raw_variant_generator.py + variants_manifest nạp 1.500 biến thể vật lý thừa kế nguyên split từ file cha -> 2.429 sheets trong dataset.jsonl.', y: 200 },
+      { msg: 'Bước 4: dataset_cache.py mã hóa sẵn tensor 60 kênh + nhãn col_role/row_type vào Cache (cache-v2.2-enriched) để tăng tốc CPU/GPU.', y: 254 },
+      { msg: 'Bước 5: train.py + augmentations.py áp dụng 13 phép biến đổi online, BucketedBatchSampler jitter ±6, huấn luyện 16 epoch bằng AdamW + OneCycleLR.', y: 308 },
+      { msg: 'Bước 6: Lưu best_epoch=14 và export TorchScript (.eformmodel = 3.480.070 bytes) kèm _extra_files={"metadata.json"} sang Output_Local và API/models.', y: 362 }
+    ],
+    infer: [
+      { msg: 'Bước 1: Client gửi POST /api/eform/extract (multipart .xlsx/.xlsm <= 50 MB). Semaphore(4) kiểm soát đồng thời tránh quá tải RAM CPU.', y: 92 },
+      { msg: 'Bước 2: _validate_ooxml() giải nén kiểm tra zip-bomb <= 500 MB và cấu trúc [Content_Types].xml + xl/workbook.xml.', y: 146 },
+      { msg: 'Bước 3: EFormPredictor đọc sheet từ openpyxl, mở lazy data_only=True nếu có công thức, rồi gọi encode_sheet() tạo tensor (1, 60, H, W).', y: 200 },
+      { msg: 'Bước 4: TorchScript Runtime chạy EFormAxialTableNet trong torch.inference_mode() xuất logits 5 task heads cùng lúc.', y: 254 },
+      { msg: 'Bước 5: decode_predictions() chạy BFS 4-connected, tách bảng xếp chồng, extractor.py gộp bảng lặp tiêu đề & dựng cây rowHierarchy.', y: 308 },
+      { msg: 'Bước 6: _safety_column_checks() chạy 4 guardrail (lệch cột 11b, đảo mã cột, lỗi #REF!), đóng gói ExtractResponse v2.0 trả 200 OK.', y: 362 }
+    ]
+  };
+  let seqMode = 'infer';
+  let seqStep = 0;
+  const seqStepsEls = Array.from(document.querySelectorAll('.seq-msg-row'));
+  const seqStatusEl = document.getElementById('seq-status');
+  const seqActorsTrain = document.getElementById('seq-actors-train');
+  const seqActorsInfer = document.getElementById('seq-actors-infer');
+
+  function renderSeq() {
+    const list = SEQ_FLOWS[seqMode];
+    if (seqActorsTrain) seqActorsTrain.style.display = seqMode === 'train' ? 'block' : 'none';
+    if (seqActorsInfer) seqActorsInfer.style.display = seqMode === 'infer' ? 'block' : 'none';
+    seqStepsEls.forEach((el, idx) => {
+      el.style.opacity = idx === seqStep ? '1' : '0.35';
+      const lbl = el.querySelector('.seq-text-' + seqMode);
+      const other = el.querySelector('.seq-text-' + (seqMode === 'train' ? 'infer' : 'train'));
+      if (lbl) lbl.style.display = 'block';
+      if (other) other.style.display = 'none';
+    });
+    if (seqStatusEl) seqStatusEl.textContent = list[seqStep].msg;
+  }
+  document.querySelectorAll('[data-seq-mode]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-seq-mode]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      seqMode = b.dataset.seqMode;
+      seqStep = 0;
+      renderSeq();
+    });
+  });
+  const btnSeqNext = document.getElementById('seq-next');
+  const btnSeqPrev = document.getElementById('seq-prev');
+  if (btnSeqNext) btnSeqNext.addEventListener('click', () => { seqStep = (seqStep + 1) % 6; renderSeq(); });
+  if (btnSeqPrev) btnSeqPrev.addEventListener('click', () => { seqStep = (seqStep + 5) % 6; renderSeq(); });
+  if (seqStepsEls.length) renderSeq();
+
+  // 8. Pure JS BLAKE2b (digest_size=4) matching Python hashlib.blake2b(token.encode('utf-8'), digest_size=4)
+  const IV = [
+    0x6a09e667f3bcc908n, 0xbb67ae8584caa73bn, 0x3c6ef372fe94f82bn, 0xa54ff53a5f1d36f1n,
+    0x510e527fade682d1n, 0x9b05688c2b3e6c1fn, 0x1f83d9abfb41bd6bn, 0x5be0cd19137e2179n
+  ];
+  const SIGMA = [
+    [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+    [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],
+    [11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],
+    [7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],
+    [9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],
+    [2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],
+    [12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],
+    [13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],
+    [6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],
+    [10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0],
+    [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+    [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3]
+  ];
+  const M64 = 0xffffffffffffffffn;
+  function rotr64(x, n) { return ((x >> BigInt(n)) | (x << BigInt(64 - n))) & M64; }
+  function G(v, a, b, c, d, x, y) {
+    v[a] = (v[a] + v[b] + x) & M64; v[d] = rotr64(v[d] ^ v[a], 32);
+    v[c] = (v[c] + v[d]) & M64;     v[b] = rotr64(v[b] ^ v[c], 24);
+    v[a] = (v[a] + v[b] + y) & M64; v[d] = rotr64(v[d] ^ v[a], 16);
+    v[c] = (v[c] + v[d]) & M64;     v[b] = rotr64(v[b] ^ v[c], 63);
+  }
+  function blake2b4LE(str) {
+    const bytes = new TextEncoder().encode(str);
+    const h = IV.slice();
+    h[0] ^= 0x01010000n ^ 4n; // fanout=1, depth=1, digest_size=4
+    const len = bytes.length;
+    const numBlocks = Math.max(1, Math.ceil(len / 128));
+    for (let bi = 0; bi < numBlocks; bi++) {
+      const start = bi * 128;
+      const end = Math.min(len, start + 128);
+      const isLast = (bi === numBlocks - 1);
+      const block = new Uint8Array(128);
+      block.set(bytes.slice(start, end));
+      const m = new Array(16);
+      const dv = new DataView(block.buffer);
+      for (let i = 0; i < 16; i++) m[i] = dv.getBigUint64(i * 8, true);
+      const v = new Array(16);
+      for (let i = 0; i < 8; i++) { v[i] = h[i]; v[i + 8] = IV[i]; }
+      v[12] ^= BigInt(end);
+      if (isLast) v[14] ^= M64;
+      for (let r = 0; r < 12; r++) {
+        const s = SIGMA[r];
+        G(v, 0, 4, 8, 12, m[s[0]], m[s[1]]);
+        G(v, 1, 5, 9, 13, m[s[2]], m[s[3]]);
+        G(v, 2, 6, 10, 14, m[s[4]], m[s[5]]);
+        G(v, 3, 7, 11, 15, m[s[6]], m[s[7]]);
+        G(v, 0, 5, 10, 15, m[s[8]], m[s[9]]);
+        G(v, 1, 6, 11, 12, m[s[10]], m[s[11]]);
+        G(v, 2, 7, 8, 13, m[s[12]], m[s[13]]);
+        G(v, 3, 4, 9, 14, m[s[14]], m[s[15]]);
+      }
+      for (let i = 0; i < 8; i++) h[i] ^= v[i] ^ v[i + 8];
+    }
+    return Number(h[0] & 0xffffffffn);
+  }
+
+  // 9. Interactive 60-Channel & Blake2b Simulator
+  function foldText(s) {
+    let t = (s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function computeTextHash32(text) {
+    const folded = foldText(text).replace(/\d+(?:[.,]\d+)*/g, '<N>').slice(0, 256);
+    const vec = new Float32Array(32);
+    if (!folded) return { folded: '', vec };
+    const words = folded.match(/[a-z0-9_<>]+/g) || [];
+    for (const w of words) {
+      const hv = blake2b4LE('w:' + w);
+      const bucket = (hv >>> 0) % 32;
+      const sign = ((hv >>> 5) & 1) ? 1.0 : -1.0;
+      vec[bucket] += 2.0 * sign;
+    }
+    const padded = ' ' + folded + ' ';
+    for (let i = 0; i <= padded.length - 3; i++) {
+      const hv = blake2b4LE('c:' + padded.slice(i, i + 3));
+      const bucket = (hv >>> 0) % 32;
+      const sign = ((hv >>> 6) & 1) ? 1.0 : -1.0;
+      vec[bucket] += sign;
+    }
+    let norm = 0;
+    for (let i = 0; i < 32; i++) norm += vec[i] * vec[i];
+    norm = Math.sqrt(norm);
+    if (norm > 1e-6) for (let i = 0; i < 32; i++) vec[i] /= norm;
+    return { folded, vec };
+  }
+
+  const STRUCT_NAMES = [
+    '0: CH_NONEMPTY', '1: CH_TEXT', '2: CH_NUMERIC', '3: CH_NUMERIC_TEXT',
+    '4: CH_FORMULA', '5: CH_TEMPORAL', '6: CH_BOOLEAN', '7: CH_FORMULA_ERROR',
+    '8: CH_BOLD', '9: CH_CENTERED', '10: CH_BORDER', '11: CH_MERGED',
+    '12: CH_MERGE_ANCHOR', '13: CH_MERGE_ROWSPAN', '14: CH_MERGE_COLSPAN', '15: CH_PLACEHOLDER',
+    '16: CH_PAREN_CODE', '17: CH_LETTER_CODE', '18: CH_NEG_INT', '19: CH_CODE_SEQ_ROW',
+    '20: CH_ROMAN_CODE', '21: CH_INT_INDEX', '22: CH_DECIMAL_INDEX', '23: CH_TEXT_LEN',
+    '24: CH_ALPHA_RATIO', '25: CH_UPPER_RATIO', '26: CH_BULLET_START', '27: CH_HAS_COLON'
+  ];
+
+  function updateChannelSim() {
+    const rawEl = document.getElementById('sim-cell-text');
+    if (!rawEl) return;
+    const raw = rawEl.value;
+    const dtype = document.getElementById('sim-cell-dtype').value;
+    const isBold = document.getElementById('sim-bold').checked;
+    const isCenter = document.getElementById('sim-center').checked;
+    const isBorder = document.getElementById('sim-border').checked;
+    const rowspan = Math.max(1, parseInt(document.getElementById('sim-rspan').value || '1', 10));
+    const colspan = Math.max(1, parseInt(document.getElementById('sim-cspan').value || '1', 10));
+    const inSeq = document.getElementById('sim-codeseq').checked;
+
+    const s = new Float32Array(28);
+    const trimmed = raw.trim();
+    const folded = foldText(trimmed);
+    const nonempty = trimmed.length > 0;
+    s[0] = nonempty ? 1 : 0;
+    const isErr = /^#(?:REF!|VALUE!|NAME\?|DIV\/0!|N\/A|NUM!|NULL!)$/.test(trimmed.toUpperCase()) || (dtype === 'error');
+    const isFormula = dtype === 'formula' || trimmed.startsWith('=');
+    const isBool = dtype === 'bool';
+    const isTemp = dtype === 'date';
+    const isNum = dtype === 'number' || (!isFormula && !isBool && !isTemp && /^[-+]?\d+(?:\.\d+)?$/.test(trimmed));
+    const isNumText = !isNum && /^[-+]?(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)%?$/.test(trimmed);
+    const isText = nonempty && !isNum && !isBool && !isTemp && !isErr;
+
+    s[1] = isText ? 1 : 0;
+    s[2] = isNum ? 1 : 0;
+    s[3] = isNumText ? 1 : 0;
+    s[4] = isFormula ? 1 : 0;
+    s[5] = isTemp ? 1 : 0;
+    s[6] = isBool ? 1 : 0;
+    s[7] = isErr ? 1 : 0;
+    s[8] = isBold ? 1 : 0;
+    s[9] = isCenter ? 1 : 0;
+    s[10] = isBorder ? 1 : 0;
+    s[11] = (rowspan > 1 || colspan > 1) ? 1 : 0;
+    s[12] = s[11];
+    s[13] = Math.min(rowspan, 20) / 20.0;
+    s[14] = Math.min(colspan, 20) / 20.0;
+    s[15] = /^(?:-|–|—|\.\.\.|x|xx|xxx|khong|none|n\/a)$/i.test(folded) ? 1 : 0;
+    s[16] = /^\(\s*\d+\s*\)$/.test(folded) ? 1 : 0;
+    s[17] = /^[a-z]{1,2}$/.test(trimmed.replace(/\s+/g, '')) && trimmed.length <= 2 ? 1 : 0;
+    const negIntMatch = trimmed.match(/^-?\d+$/);
+    s[18] = (negIntMatch && parseInt(trimmed, 10) < 0) ? 1 : 0;
+    s[19] = inSeq ? 1 : 0;
+    s[20] = /^[ivxlcdm]+(?:\.)?$/i.test(trimmed) ? 1 : 0;
+    s[21] = /^\d{1,3}[.)]?$/.test(trimmed) ? 1 : 0;
+    s[22] = /^\d+(?:\.\d+){1,4}[.)]?$/.test(trimmed) ? 1 : 0;
+    s[23] = nonempty ? Math.min(1.0, Math.log1p(trimmed.length) / Math.log1p(120.0)) : 0;
+    const alphaCnt = (trimmed.match(/[a-zA-Z\u00C0-\u1EF9]/g) || []).length;
+    const upperCnt = (trimmed.match(/[A-Z\u00C0-\u1EF8]/g) || []).length;
+    s[24] = trimmed.length ? alphaCnt / trimmed.length : 0;
+    s[25] = alphaCnt ? upperCnt / alphaCnt : 0;
+    s[26] = /^[\-\*\u2022\+]\s*/.test(trimmed) ? 1 : 0;
+    s[27] = trimmed.includes(':') ? 1 : 0;
+
+    const grid = document.getElementById('sim-struct-grid');
+    if (grid) {
+      grid.innerHTML = STRUCT_NAMES.map((name, i) => {
+        const val = s[i];
+        const cls = val > 0 ? 'ch-cell on' : 'ch-cell';
+        return '<div class="' + cls + '"><span class="ch-id">' + name.split(':')[0] + '</span> <span class="ch-val">' + val.toFixed(2) + '</span><div style="margin-top:2px;font-weight:600">' + name.split(':')[1].trim() + '</div></div>';
+      }).join('');
+    }
+
+    const { folded: normStr, vec } = computeTextHash32(trimmed);
+    const foldEl = document.getElementById('sim-folded-preview');
+    if (foldEl) foldEl.textContent = normStr || '(trống)';
+    const barEl = document.getElementById('sim-hash-bars');
+    if (barEl) {
+      let maxAbs = 0.01;
+      for (let i = 0; i < 32; i++) if (Math.abs(vec[i]) > maxAbs) maxAbs = Math.abs(vec[i]);
+      barEl.innerHTML = Array.from(vec).map((v, idx) => {
+        const h = Math.round((Math.abs(v) / maxAbs) * 34);
+        const title = 'ch[' + (28 + idx) + '] = ' + v.toFixed(4);
+        if (v >= 0) {
+          return '<div class="bar-32-col" title="' + title + '"><div class="bar-32-pos" style="height:' + h + 'px"></div></div>';
+        }
+        return '<div class="bar-32-col" title="' + title + '"><div class="bar-32-neg" style="height:' + h + 'px"></div></div>';
+      }).join('');
+    }
+  }
+
+  ['sim-cell-text', 'sim-cell-dtype', 'sim-bold', 'sim-center', 'sim-border', 'sim-rspan', 'sim-cspan', 'sim-codeseq'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(el.type === 'text' || el.type === 'number' ? 'input' : 'change', updateChannelSim);
+  });
+  document.querySelectorAll('[data-sim-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = JSON.parse(btn.dataset.simPreset);
+      document.getElementById('sim-cell-text').value = p.t;
+      document.getElementById('sim-cell-dtype').value = p.d;
+      document.getElementById('sim-bold').checked = !!p.b;
+      document.getElementById('sim-center').checked = !!p.c;
+      document.getElementById('sim-border').checked = !!p.bd;
+      document.getElementById('sim-rspan').value = p.rs || 1;
+      document.getElementById('sim-cspan').value = p.cs || 1;
+      document.getElementById('sim-codeseq').checked = !!p.sq;
+      updateChannelSim();
+    });
+  });
+  updateChannelSim();
+
+  // 10. Interactive AxialContextBlock Shape Calculator & Receptive Field Grid
+  function updateShapeCalc() {
+    const hEl = document.getElementById('calc-h');
+    const wEl = document.getElementById('calc-w');
+    const outEl = document.getElementById('calc-output');
+    if (!hEl || !wEl || !outEl) return;
+    const H = Math.max(4, Math.min(50000, parseInt(hEl.value || '44', 10)));
+    const W = Math.max(2, Math.min(512, parseInt(wEl.value || '16', 10)));
+    const h2 = Math.ceil(H / 2), w2 = Math.ceil(W / 2);
+    const h3 = Math.ceil(h2 / 2), w3 = Math.ceil(w2 / 2);
+    const axialOps = h3 * w3 * (5 + 5 + 1);
+    const selfAttnOps = (h3 * w3) * (h3 * w3);
+    const ratio = (selfAttnOps / Math.max(1, axialOps)).toFixed(1);
+    outEl.innerHTML =
+      '<div><strong>Input Tensor:</strong> <code>(1, 60, ' + H + ', ' + W + ')</code> = ' + (60 * H * W).toLocaleString() + ' floats</div>' +
+      '<div><strong>Stage 1 (enc1, C=40):</strong> <code>(1, 40, ' + H + ', ' + W + ')</code></div>' +
+      '<div><strong>Stage 2 (pool1 ceil + enc2, C=80):</strong> <code>(1, 80, ' + h2 + ', ' + w2 + ')</code></div>' +
+      '<div><strong>Bottleneck (pool2 ceil + 2× AxialContext, C=120):</strong> <code>(1, 120, ' + h3 + ', ' + w3 + ')</code></div>' +
+      '<div><strong>Outputs:</strong> <code>cell_logits=(1,4,' + H + ',' + W + ')</code>, <code>table_start=(1,1,' + H + ')</code>, <code>col_role=(1,5,' + W + ')</code>, <code>col_mismatch=(1,1,' + W + ')</code>, <code>row_type=(1,9,' + H + ')</code></div>' +
+      '<div style="margin-top:6px;color:var(--teal)"><strong>Độ phức tạp tại Bottleneck:</strong> AxialContext = <code>' + axialOps.toLocaleString() + '</code> ops vs Full Self-Attention 2D = <code>' + selfAttnOps.toLocaleString() + '</code> ops (tiết kiệm <strong>' + ratio + '×</strong> phép tính không gian).</div>';
+  }
+  const calcH = document.getElementById('calc-h');
+  const calcW = document.getElementById('calc-w');
+  if (calcH && calcW) {
+    calcH.addEventListener('input', updateShapeCalc);
+    calcW.addEventListener('input', updateShapeCalc);
+    updateShapeCalc();
+  }
+
+  // Interactive Axial RF 9x9 Grid
+  const rfGrid = document.getElementById('axial-rf-grid');
+  if (rfGrid) {
+    let selR = 4, selC = 4;
+    function renderRf() {
+      let html = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const isCenter = (r === selR && c === selC);
+          const inStripH = (r === selR && Math.abs(c - selC) <= 2);
+          const inStripV = (c === selC && Math.abs(r - selR) <= 2);
+          const inGlobal = (r === selR || c === selC);
+          let bg = 'var(--surface)';
+          let border = 'var(--border)';
+          let txt = '·';
+          if (isCenter) { bg = '#1d4ed8'; border = '#1e3a8a'; txt = '★'; }
+          else if (inStripH || inStripV) { bg = 'var(--amber-soft)'; border = '#d97706'; txt = inStripH ? '5x1' : '1x5'; }
+          else if (inGlobal) { bg = 'var(--teal-soft)'; border = '#0f766e'; txt = r === selR ? 'Row' : 'Col'; }
+          html += '<button type="button" data-r="' + r + '" data-c="' + c + '" style="height:30px;border:1px solid ' + border + ';background:' + bg + ';color:' + (isCenter ? '#fff' : 'var(--ink)') + ';border-radius:4px;font-family:var(--font-mono);font-size:10px;cursor:pointer">' + txt + '</button>';
+        }
+      }
+      rfGrid.innerHTML = html;
+      rfGrid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selR = parseInt(btn.dataset.r, 10);
+          selC = parseInt(btn.dataset.c, 10);
+          renderRf();
+        });
+      });
+    }
+    renderRf();
+  }
+
+  // 11. Interactive Epoch Chart Toggle & Tooltip
+  const epochSvg = document.getElementById('epoch-chart-svg');
+  const epochTip = document.getElementById('epoch-tooltip');
+  if (epochSvg && window.__EPOCH_HISTORY__) {
+    const H = window.__EPOCH_HISTORY__;
+    document.querySelectorAll('[data-series]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const line = epochSvg.querySelector('[data-line="' + cb.dataset.series + '"]');
+        if (line) line.style.display = cb.checked ? 'inline' : 'none';
+      });
+    });
+    epochSvg.querySelectorAll('.ep-hit').forEach(hit => {
+      hit.addEventListener('mouseenter', () => {
+        const ep = parseInt(hit.dataset.ep, 10);
+        const item = H[ep - 1];
+        if (!item || !epochTip) return;
+        epochTip.innerHTML =
+          '<strong>Epoch ' + item.epoch + '</strong> (' + item.seconds.toFixed(1) + 's)' +
+          (item.epoch === 14 ? ' <span class="pill pill-teal">BEST EPOCH</span>' : '') +
+          ' &nbsp;|&nbsp; Train Loss: <code>' + item.train.loss.toFixed(4) + '</code>' +
+          ' &nbsp;|&nbsp; Val Loss: <code>' + item.validation.loss.toFixed(4) + '</code>' +
+          ' &nbsp;|&nbsp; Val Box IoU: <code>' + (item.validation.box_iou * 100).toFixed(2) + '%</code>' +
+          ' &nbsp;|&nbsp; Exact Region: <code>' + (item.validation.exact_region * 100).toFixed(2) + '%</code>' +
+          ' &nbsp;|&nbsp; RowType Acc: <code>' + (item.validation.row_type_acc * 100).toFixed(2) + '%</code>';
+      });
+    });
+  }
+
+  // 12. Interactive Postprocess Scenario Simulator
+  const POST_CASES = {
+    normal: {
+      title: 'Tình huống 1: Biểu chuẩn có 1 bảng & mã cột (1)..(4)',
+      steps: [
+        '1. decode_predictions: tìm 1 thành phần 4-connected, header_bottom tại dòng chứa (1)..(4).',
+        '2. _assemble_row_hierarchy: phân loại grand_total (Cộng), section (I.), item (1.), data.',
+        '3. _safety_column_checks: col_mismatch_score = 0.04 < 0.55, codeOrderValid = True -> 0 issues.',
+        '4. Trả 1 table JSON sạch, requiresReview = False.'
+      ],
+      status: 'READY (An toàn - Không cảnh báo)'
+    },
+    stacked: {
+      title: 'Tình huống 2: Hai bảng xếp dọc trong cùng sheet (v10_two_tables)',
+      steps: [
+        '1. Thành phần 4-connected ban đầu có thể gộp nếu khoảng cách <= 1 dòng.',
+        '2. _split_component_by_model_starts phát hiện saw_value == True trước đó và gặp cụm header_title mới có table_start_prob >= 0.45 (hoặc hdr_title_frac >= 0.55).',
+        '3. Cắt đôi thành 2 đoạn độc lập và tính bounding box [left..right] riêng cho từng bảng.',
+        '4. Trả tables[0] và tables[1] đầy đủ headerPath riêng biệt.'
+      ],
+      status: 'SPLIT 2 TABLES (Tách dọc thành công)'
+    },
+    multipage: {
+      title: 'Tình huống 3: Bảng ngắt trang lặp lại hàng tiêu đề (gap 0..4 dòng)',
+      steps: [
+        '1. Mạng AI nhận diện 2 đoạn có bảng riêng biệt nằm kế nhau (0 <= c_top - p_bottom <= 4).',
+        '2. merge_repeated_header_tables kiểm tra width khớp và độ tương đồng header normalized >= 0.85 (hoặc boundary-straddling).',
+        '3. Hợp nhất phần thân đoạn dưới vào đoạn trên, loại bỏ toàn bộ dòng header lặp thừa và tịnh tiến lại rowIndex.',
+        '4. Cập nhật sourceRange bao trùm cả 2 đoạn.'
+      ],
+      status: 'MERGED CONTINUATION (Gộp đa trang sạch)'
+    },
+    mismatch11b: {
+      title: 'Tình huống 4: File B biểu 11b — Đảo cột nhãn chỉ tiêu sang cột số liệu',
+      steps: [
+        '1. Phần header vẫn ghi mã cột (1), (2), (3) đúng vị trí nhưng phần thân bảng có chữ tên chỉ tiêu nằm dưới cột mã số.',
+        '2. col_mismatch_head xuất điểm > 0.55 tại cột lệch (khớp ngưỡng >= 0.45 / 0.55).',
+        '3. _safety_column_checks phát hiện đồng thời Check #1 (col_mismatch_scores >= 0.55) & Check #2 (label_col đứng dưới numbered columnCode).',
+        '4. Dựng cảnh báo severity="error" & requiresReview=True để UI chặn import lệch cột.'
+      ],
+      status: 'BLOCKED / REQUIRES REVIEW (Bảo toàn dữ liệu thành công)'
+    }
+  };
+  document.querySelectorAll('[data-post-case]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-post-case]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = POST_CASES[btn.dataset.postCase];
+      const box = document.getElementById('post-case-output');
+      if (d && box) {
+        box.innerHTML = '<strong>' + d.title + '</strong> <span class="pill pill-amber">' + d.status + '</span><ol style="margin:8px 0 0;padding-left:20px">' + d.steps.map(s => '<li>' + s + '</li>').join('') + '</ol>';
+      }
+    });
+  });
+})();
+
+  </script>
+</body>
+</html>
